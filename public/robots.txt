@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+# Rutas privadas o de cuenta que no aportan valor al buscador
+Disallow: /admin
+Disallow: /perfil
+Disallow: /checkout
+Disallow: /carrito
