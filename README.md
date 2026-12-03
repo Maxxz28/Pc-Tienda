@@ -5,7 +5,7 @@ Aplicación de comercio electrónico desarrollada con **React + Vite** para la v
 ## Demo
 
 - **Sitio publicado:** https://pc-tienda.vercel.app
-- **Repositorio:** proyecto local (sin repositorio remoto).
+- **Repositorio:** https://github.com/Maxxz28/Pc-Tienda
 
 ## Stack
 
@@ -67,8 +67,8 @@ Aplicación de comercio electrónico desarrollada con **React + Vite** para la v
 
 ```bash
 # 1. Clonar el repositorio
-git clone <url-del-repositorio>
-cd pre-entrega
+git clone https://github.com/Maxxz28/Pc-Tienda.git
+cd Pc-Tienda
 
 # 2. Instalar dependencias
 npm install
@@ -227,9 +227,11 @@ El rol se asigna desde Firestore, no desde el código:
 
 ### Vercel
 
-El proyecto ya está publicado en **https://pc-tienda.vercel.app** (proyecto `pc-tienda`, cuenta `maxxz`).
+El proyecto ya está publicado en **https://pc-tienda.vercel.app** (proyecto `pc-tienda`, cuenta `maxxz`) y conectado al repositorio **https://github.com/Maxxz28/Pc-Tienda**.
 
-Para volver a desplegar después de un cambio:
+Cada push a la rama `main` dispara un deploy automático en Vercel.
+
+Para desplegar manualmente después de un cambio:
 
 ```bash
 npm run build
