@@ -91,6 +91,11 @@ const Navbar = () => {
             </NavItemLink>
           </li>
           <li>
+            <NavItemLink as={Link} to="/nosotros" onClick={clearSearch} $active={isActive('/nosotros')}>
+              Nosotros
+            </NavItemLink>
+          </li>
+          <li>
             <NavItemLink as={Link} to="/contacto" onClick={clearSearch} $active={isActive('/contacto')}>
               Contacto
             </NavItemLink>

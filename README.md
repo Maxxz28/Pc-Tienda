@@ -55,6 +55,7 @@ Aplicación de comercio electrónico desarrollada con **React + Vite** para la v
 - Estilos encapsulados con **styled-components** y variables CSS para el tema claro/oscuro.
 - Íconos de **React Icons** en toda la interfaz.
 - Metadatos dinámicos por ruta con **React Helmet Async** (`<title>` y `meta description`).
+- Página institucional **Nuestro Equipo** (`/nosotros`) enlazada desde el navbar y el footer.
 
 ## Requisitos
 
@@ -182,7 +183,7 @@ El rol se asigna desde Firestore, no desde el código:
 │   │   ├── auth.js           # createContext de autenticación
 │   │   ├── cart.js
 │   │   └── theme.js
-│   ├── pages/                # Home, Cart, Checkout, Login, Profile, Admin, Contacto, NotFound
+│   ├── pages/                # Home, Cart, Checkout, Login, Profile, Admin, Contacto, Equipo, NotFound
 │   ├── services/
 │   │   ├── firebase.js       # Inicialización de Firebase
 │   │   ├── products.js       # CRUD de productos en Firestore

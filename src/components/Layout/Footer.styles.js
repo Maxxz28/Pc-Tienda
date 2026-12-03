@@ -1,5 +1,6 @@
 import styled from 'styled-components';
 import { Container } from 'react-bootstrap';
+import { Link } from 'react-router-dom';
 
 export const FooterRoot = styled.footer`
   background-color: var(--footer-bg);
@@ -50,41 +51,19 @@ export const FooterColumn = styled.div`
   }
 `;
 
-export const TeamCards = styled.div`
-  display: flex;
-  gap: 12px;
-`;
-
-export const TeamCard = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  background-color: rgba(255, 255, 255, 0.05);
-  padding: 12px 16px;
-  border-radius: 8px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-
-  h4 {
-    margin: 0;
-    color: #f3e8e8;
-    font-size: 0.95rem;
-  }
-
-  p {
-    margin: 0;
-    font-size: 0.85rem;
-    color: #a8a29e;
-  }
-`;
-
-export const TeamAvatar = styled.span`
+export const FooterTeamLink = styled(Link)`
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  background-color: rgba(255, 255, 255, 0.1);
-  color: var(--btn-primary);
-  padding: 8px;
-  border-radius: 50%;
+  gap: 0.4rem;
+  margin-top: 0.9rem;
+  color: var(--navbar-accent);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--navbar-accent-hover);
+    text-decoration: underline;
+  }
 `;
 
 export const FooterBottom = styled.div`

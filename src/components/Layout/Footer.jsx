@@ -1,12 +1,10 @@
-import { FaUserAlt } from 'react-icons/fa';
+import { FaArrowRight } from 'react-icons/fa';
 import {
   FooterRoot,
   FooterContainer,
   FooterColumns,
   FooterColumn,
-  TeamCards,
-  TeamCard,
-  TeamAvatar,
+  FooterTeamLink,
   FooterBottom,
 } from './Footer.styles';
 
@@ -28,17 +26,10 @@ const Footer = () => {
 
           <FooterColumn>
             <h3>Nuestro Equipo</h3>
-            <TeamCards>
-              <TeamCard>
-                <TeamAvatar>
-                  <FaUserAlt size={24} />
-                </TeamAvatar>
-                <div>
-                  <h4>Paz Maximo</h4>
-                  <p>CEO</p>
-                </div>
-              </TeamCard>
-            </TeamCards>
+            <p>Conocé a las personas y las áreas que hacen posible PC-Tienda.</p>
+            <FooterTeamLink to="/nosotros">
+              Conocer al equipo <FaArrowRight size={12} />
+            </FooterTeamLink>
           </FooterColumn>
         </FooterColumns>
         <FooterBottom>© 2026 PC-Tienda. Todos los derechos reservados.</FooterBottom>

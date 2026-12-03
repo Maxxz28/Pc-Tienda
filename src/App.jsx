@@ -10,6 +10,7 @@ import Checkout from './pages/Checkout';
 import Profile from './pages/Profile';
 import Admin from './pages/Admin';
 import Contacto from './pages/Contacto';
+import Equipo from './pages/Equipo';
 import NotFound from './pages/NotFound';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import SetupScreen from './components/SetupScreen/SetupScreen';
@@ -39,6 +40,7 @@ function App() {
                 <Route path="producto/:id" element={<ItemDetailContainer />} />
                 <Route path="carrito" element={<Cart />} />
                 <Route path="login" element={<Login />} />
+                <Route path="nosotros" element={<Equipo />} />
                 <Route path="contacto" element={<Contacto />} />
                 <Route path="checkout" element={
                   <ProtectedRoute>
