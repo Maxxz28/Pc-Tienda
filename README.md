@@ -143,7 +143,7 @@ El rol se asigna desde Firestore, no desde el código:
 ### 7. Cargar el catálogo inicial
 
 1. Iniciá sesión con la cuenta administradora y entrá a `/admin`.
-2. Si la colección `productos` está vacía, vas a ver el botón **Importar catálogo inicial (20 productos)**.
+2. Si la colección `productos` está vacía, vas a ver el botón **Importar catálogo inicial (40 productos)**.
 3. Ese botón carga `public/productos.json` en Firestore. Después podés editar, agregar o eliminar productos desde el mismo panel.
 
 ## Scripts disponibles
@@ -262,6 +262,12 @@ Pasos para publicar desde cero:
 | El catálogo está vacío | No se importaron los productos | Entrar a `/admin` e importar el catálogo inicial |
 | 404 al refrescar una ruta en producción | Falta el rewrite SPA | Usar `vercel.json` / redirect de Netlify |
 | Las imágenes subidas no se ven | Documento mayor a 1 MB | Las imágenes se comprimen automáticamente; usar archivos JPG/PNG chicos |
+
+## Créditos de imágenes
+
+Las fotos del catálogo ampliado incluyen material de Wikimedia Commons con licencias
+CC BY, CC BY-SA, CC0 y dominio público. La atribución completa por archivo está en
+[`public/img/nuevos/CREDITOS.md`](public/img/nuevos/CREDITOS.md).
 
 ## Autor
 

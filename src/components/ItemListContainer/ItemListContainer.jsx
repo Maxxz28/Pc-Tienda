@@ -34,6 +34,7 @@ const categories = [
       { id: 'fuentes', name: 'Fuentes de Poder' },
       { id: 'ram', name: 'Memorias RAM' },
       { id: 'almacenamiento', name: 'Discos y SSD' },
+      { id: 'gabinetes', name: 'Gabinetes' },
     ],
   },
   {
@@ -43,6 +44,7 @@ const categories = [
       { id: 'mouse', name: 'Mouses' },
       { id: 'teclados', name: 'Teclados' },
       { id: 'auriculares', name: 'Auriculares' },
+      { id: 'microfonos', name: 'Micrófonos' },
     ],
   },
   {

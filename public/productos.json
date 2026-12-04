@@ -7,7 +7,7 @@
     "description": "Mouse ergonómico de alta precisión.",
     "image": "/img/perifericos/mouse/1.webp",
     "stock": 5,
-    "subcategory": null
+    "subcategory": "mouse"
   },
   {
     "id": 2,
@@ -17,7 +17,7 @@
     "description": "Mouse gaming de alta comodidad y precición para mas exigentes.",
     "image": "/img/perifericos/mouse/2.webp",
     "stock": 11,
-    "subcategory": null
+    "subcategory": "mouse"
   },
   {
     "id": 3,
@@ -27,7 +27,7 @@
     "description": "Ideal para uso de oficina y para gaming.",
     "image": "/img/perifericos/mouse/3.webp",
     "stock": 9,
-    "subcategory": null
+    "subcategory": "mouse"
   },
   {
     "id": 4,
@@ -198,5 +198,205 @@
     "image": "/img/perifericos/auriculares/2.webp",
     "stock": 8,
     "subcategory": "auriculares"
+  },
+  {
+    "id": 21,
+    "title": "Mouse Inalámbrico Pro 8K",
+    "price": 95000,
+    "category": "perifericos",
+    "description": "Sensor óptico de 26.000 DPI, conexión 2.4 GHz y hasta 70 horas de batería.",
+    "image": "/img/nuevos/01-mouse-wireless.jpg",
+    "stock": 12,
+    "subcategory": "mouse"
+  },
+  {
+    "id": 22,
+    "title": "Mouse Ergonómico con Cable",
+    "price": 42000,
+    "category": "perifericos",
+    "description": "Diseño ergonómico que reduce la tensión de la muñeca. Ideal para jornadas largas.",
+    "image": "/img/nuevos/02-mouse-ergonomic.jpg",
+    "stock": 15,
+    "subcategory": "mouse"
+  },
+  {
+    "id": 23,
+    "title": "Mouse Gamer Ultraligero 49g",
+    "price": 78000,
+    "category": "perifericos",
+    "description": "Estructura ultraliviana de 49 g y switches ópticos para movimientos rápidos.",
+    "image": "/img/nuevos/03-mouse-ultralight.jpg",
+    "stock": 9,
+    "subcategory": "mouse"
+  },
+  {
+    "id": 24,
+    "title": "Mouse Gamer con Cable Trenzado",
+    "price": 32000,
+    "category": "perifericos",
+    "description": "Diseño ergonómico, 7 botones programables y cable trenzado reforzado.",
+    "image": "/img/nuevos/04-mouse-cable.jpg",
+    "stock": 20,
+    "subcategory": "mouse"
+  },
+  {
+    "id": 25,
+    "title": "Teclado Mecánico 60% RGB",
+    "price": 85000,
+    "category": "perifericos",
+    "description": "Formato compacto al 60% con switches rojos, ideal para setups minimalistas.",
+    "image": "/img/nuevos/05-keyboard-60.jpg",
+    "stock": 10,
+    "subcategory": "teclados"
+  },
+  {
+    "id": 26,
+    "title": "Teclado Mecánico TKL RGB",
+    "price": 92000,
+    "category": "perifericos",
+    "description": "Formato TKL sin teclado numérico y retroiluminación RGB.",
+    "image": "/img/nuevos/06-keyboard-tkl.jpg",
+    "stock": 7,
+    "subcategory": "teclados"
+  },
+  {
+    "id": 27,
+    "title": "Teclado Mecánico Full Size RGB",
+    "price": 110000,
+    "category": "perifericos",
+    "description": "Teclado completo con switches táctiles y retroiluminación RGB.",
+    "image": "/img/nuevos/07-keyboard-full.jpg",
+    "stock": 6,
+    "subcategory": "teclados"
+  },
+  {
+    "id": 28,
+    "title": "Teclado Low Profile Silencioso",
+    "price": 75000,
+    "category": "perifericos",
+    "description": "Perfil bajo y teclas silenciosas para trabajar sin cansancio.",
+    "image": "/img/nuevos/08-keyboard-lowprofile.jpg",
+    "stock": 11,
+    "subcategory": "teclados"
+  },
+  {
+    "id": 29,
+    "title": "Auriculares Gamer 7.1 USB",
+    "price": 68000,
+    "category": "perifericos",
+    "description": "Sonido envolvente 7.1 virtual y micrófono con cancelación de ruido.",
+    "image": "/img/nuevos/09-headset-wired.jpg",
+    "stock": 14,
+    "subcategory": "auriculares"
+  },
+  {
+    "id": 30,
+    "title": "Auriculares Inalámbricos 2.4 GHz",
+    "price": 135000,
+    "category": "perifericos",
+    "description": "Audio sin latencia, almohadillas de memoria y 40 horas de autonomía.",
+    "image": "/img/nuevos/10-headset-wireless.jpg",
+    "stock": 5,
+    "subcategory": "auriculares"
+  },
+  {
+    "id": 31,
+    "title": "Auriculares In-Ear Gaming",
+    "price": 38000,
+    "category": "perifericos",
+    "description": "Formato in-ear con micrófono integrado y estuche de carga.",
+    "image": "/img/nuevos/11-earbuds.jpg",
+    "stock": 18,
+    "subcategory": "auriculares"
+  },
+  {
+    "id": 32,
+    "title": "Micrófono USB para Streaming",
+    "price": 72000,
+    "category": "perifericos",
+    "description": "Micrófono cardioide con soporte de escritorio, ideal para streaming y reuniones.",
+    "image": "/img/nuevos/12-microphone.jpg",
+    "stock": 8,
+    "subcategory": "microfonos"
+  },
+  {
+    "id": 33,
+    "title": "Monitor Gaming 24\" 180Hz",
+    "price": 390000,
+    "category": "monitores",
+    "description": "Panel IPS Full HD con 180 Hz y 1 ms para gaming competitivo.",
+    "image": "/img/nuevos/13-monitor-24.jpg",
+    "stock": 6,
+    "subcategory": null
+  },
+  {
+    "id": 34,
+    "title": "Monitor Curvo 27\" QHD 165Hz",
+    "price": 480000,
+    "category": "monitores",
+    "description": "Resolución 1440p, curvatura 1500R y colores vibrantes.",
+    "image": "/img/nuevos/14-monitor-27-curved.jpg",
+    "stock": 4,
+    "subcategory": null
+  },
+  {
+    "id": 35,
+    "title": "Monitor UltraWide 34\" 100Hz",
+    "price": 620000,
+    "category": "monitores",
+    "description": "Formato 21:9 para multitarea y una inmersión total en juegos.",
+    "image": "/img/nuevos/15-monitor-34-ultrawide.jpg",
+    "stock": 3,
+    "subcategory": null
+  },
+  {
+    "id": 36,
+    "title": "Memoria RAM DDR4 16GB (2x8) 3200MHz",
+    "price": 55000,
+    "category": "componentes",
+    "description": "Kit dual channel de 16 GB con disipador de perfil bajo.",
+    "image": "/img/nuevos/16-ram-ddr4.jpg",
+    "stock": 12,
+    "subcategory": "ram"
+  },
+  {
+    "id": 37,
+    "title": "Memoria RAM DDR4 32GB (2x16) 3600MHz",
+    "price": 145000,
+    "category": "componentes",
+    "description": "Kit dual channel de 32 GB con disipador y alto rendimiento.",
+    "image": "/img/nuevos/17-ram-ddr4-32gb.jpg",
+    "stock": 6,
+    "subcategory": "ram"
+  },
+  {
+    "id": 38,
+    "title": "SSD NVMe Gen4 2TB con Disipador",
+    "price": 210000,
+    "category": "componentes",
+    "description": "Hasta 7.000 MB/s de lectura y disipador integrado para mantener temperaturas bajas.",
+    "image": "/img/nuevos/18-ssd-nvme.jpg",
+    "stock": 5,
+    "subcategory": "almacenamiento"
+  },
+  {
+    "id": 39,
+    "title": "Fuente 650W 80 Plus Bronze",
+    "price": 95000,
+    "category": "componentes",
+    "description": "Certificación 80 Plus Bronze, protecciones eléctricas y ventilador silencioso.",
+    "image": "/img/nuevos/19-psu-650.jpg",
+    "stock": 9,
+    "subcategory": "fuentes"
+  },
+  {
+    "id": 40,
+    "title": "Gabinete ATX con Vidrio Templado",
+    "price": 88000,
+    "category": "componentes",
+    "description": "Panel lateral de vidrio templado, frente mesh y espacio para refrigeración líquida.",
+    "image": "/img/nuevos/20-case-atx.jpg",
+    "stock": 7,
+    "subcategory": "gabinetes"
   }
 ]

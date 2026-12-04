@@ -178,7 +178,7 @@ const Admin = () => {
   const handleSeed = async () => {
     const result = await Swal.fire({
       title: 'Importar catálogo inicial',
-      text: 'Se van a cargar los 20 productos de ejemplo en Firestore. ¿Continuar?',
+      text: 'Se van a cargar los 40 productos de ejemplo en Firestore. ¿Continuar?',
       icon: 'question',
       showCancelButton: true,
       confirmButtonText: 'Sí, importar',
@@ -263,7 +263,7 @@ const Admin = () => {
           <p>Podés importar el catálogo de ejemplo o crear tu primer producto manualmente.</p>
           <EmptyActions>
             <Button variant="primary" onClick={handleSeed} disabled={seeding}>
-              {seeding ? <Spinner size={18} label="Importando..." /> : 'Importar catálogo inicial (20 productos)'}
+              {seeding ? <Spinner size={18} label="Importando..." /> : 'Importar catálogo inicial (40 productos)'}
             </Button>
             <Button variant="secondary" onClick={openCreateModal}>Crear producto</Button>
           </EmptyActions>
