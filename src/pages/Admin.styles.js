@@ -242,3 +242,39 @@ export const PaginationButtons = styled.div`
   display: flex;
   gap: 0.5rem;
 `;
+
+export const AdminTabs = styled.div`
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+  flex-wrap: wrap;
+`;
+
+export const TabButton = styled.button`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid ${({ $active }) => ($active ? 'var(--btn-primary)' : 'transparent')};
+  margin-bottom: -1px;
+  padding: 0.65rem 0.9rem;
+  color: ${({ $active }) => ($active ? 'var(--btn-primary)' : 'var(--text-muted)')};
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+
+  &:hover {
+    color: var(--text-color);
+  }
+
+  span {
+    background-color: var(--bg-color);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0 0.45rem;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+`;

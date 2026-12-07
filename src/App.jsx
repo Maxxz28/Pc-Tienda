@@ -11,12 +11,14 @@ import Profile from './pages/Profile';
 import Admin from './pages/Admin';
 import Contacto from './pages/Contacto';
 import Equipo from './pages/Equipo';
+import Favorites from './pages/Favorites';
 import NotFound from './pages/NotFound';
 import ProtectedRoute from './components/ProtectedRoute/ProtectedRoute';
 import SetupScreen from './components/SetupScreen/SetupScreen';
 import { CartProvider } from './context/CartContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { AuthProvider } from './context/AuthContext';
+import { FavoritesProvider } from './context/FavoritesContext';
 import { firebaseConfigured } from './services/firebase';
 import { ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -30,7 +32,8 @@ function App() {
     <AuthProvider>
       <ThemeProvider>
         <CartProvider>
-          <BrowserRouter>
+          <FavoritesProvider>
+            <BrowserRouter>
             <Helmet htmlAttributes={{ lang: 'es' }} />
             <Routes>
               <Route path="/" element={<Layout />}>
@@ -42,6 +45,11 @@ function App() {
                 <Route path="login" element={<Login />} />
                 <Route path="nosotros" element={<Equipo />} />
                 <Route path="contacto" element={<Contacto />} />
+                <Route path="favoritos" element={
+                  <ProtectedRoute>
+                    <Favorites />
+                  </ProtectedRoute>
+                } />
                 <Route path="checkout" element={
                   <ProtectedRoute>
                     <Checkout />
@@ -61,7 +69,8 @@ function App() {
               </Route>
             </Routes>
             <ToastContainer position="bottom-right" autoClose={3000} theme="colored" />
-          </BrowserRouter>
+            </BrowserRouter>
+          </FavoritesProvider>
         </CartProvider>
       </ThemeProvider>
     </AuthProvider>

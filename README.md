@@ -26,7 +26,13 @@ Aplicación de comercio electrónico desarrollada con **React + Vite** para la v
 - Context API (`CartContext`) con estado global y persistencia en `localStorage`.
 - Agregar, eliminar y vaciar el carrito.
 - Control de stock y cálculo de totales.
-- Checkout con datos de facturación y generación de orden.
+- Checkout con datos de facturación y generación de orden en Firestore.
+
+### Pedidos y perfil
+- Cada compra se guarda en la colección `pedidos` con sus productos, total, datos de envío y fecha.
+- Historial de compras en `/perfil` con el estado de cada pedido.
+- Estados: pendiente, enviado, entregado y cancelado.
+- Cuando el admin marca un pedido como “enviado”, el stock se descuenta automáticamente una sola vez.
 
 ### Autenticación
 - Registro e inicio de sesión contra **Firebase Authentication**.
@@ -41,7 +47,21 @@ Aplicación de comercio electrónico desarrollada con **React + Vite** para la v
 - Eliminación con modal de confirmación.
 - Importación inicial del catálogo de ejemplo a Firestore.
 - Búsqueda en vivo y paginación.
+- Pestaña de pedidos con filtro por estado, búsqueda y detalle completo de cada compra.
+- Cambio de estado de los pedidos y descuento automático de stock.
+- Métricas de ventas totales, ventas del mes y pedidos pendientes.
+- Exportación del catálogo y de los pedidos a CSV.
 - Indicadores de carga (spinners) y mensajes de error claros.
+
+### Favoritos
+- Cada usuario puede guardar productos con el corazón desde las tarjetas y el detalle.
+- Página `/favoritos` con los productos guardados y contador en el navbar.
+- Los favoritos se guardan por usuario en Firestore.
+
+### Reseñas
+- Puntuación de 1 a 5 estrellas y comentario en cada producto.
+- Promedio de estrellas visible en las tarjetas y en el detalle.
+- Cada usuario puede editar o eliminar su propia reseña.
 
 ### Catálogo
 - Búsqueda en tiempo real desde la barra de navegación.
@@ -220,6 +240,46 @@ El rol se asigna desde Firestore, no desde el código:
   "email": "usuario@ejemplo.com",
   "rol": "user",
   "creadoEn": "<timestamp>"
+}
+```
+
+### `pedidos`
+
+```json
+{
+  "userId": "<uid>",
+  "userName": "Nombre del usuario",
+  "userEmail": "usuario@ejemplo.com",
+  "items": [{ "id": "<producto>", "title": "...", "price": 35000, "quantity": 2 }],
+  "total": 70000,
+  "datos": { "nombre": "...", "apellido": "...", "telefono": "...", "email": "..." },
+  "estado": "pendiente",
+  "stockDescontado": false,
+  "creadoEn": "<timestamp>"
+}
+```
+
+### `favoritos`
+
+```json
+{
+  "userId": "<uid>",
+  "productId": "<producto>",
+  "creadoEn": "<timestamp>"
+}
+```
+
+### `resenas`
+
+```json
+{
+  "productId": "<producto>",
+  "userId": "<uid>",
+  "userName": "Nombre del usuario",
+  "rating": 5,
+  "comment": "Muy buen producto.",
+  "creadoEn": "<timestamp>",
+  "actualizadoEn": "<timestamp>"
 }
 ```
 

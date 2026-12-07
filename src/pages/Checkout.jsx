@@ -5,6 +5,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Button, Form, Row, Col } from 'react-bootstrap';
 import Swal from 'sweetalert2';
 import Seo from '../components/Seo/Seo';
+import { createOrder } from '../services/orders';
+import { formatFirebaseError } from '../utils/firebaseErrors';
 import {
   CheckoutContainer,
   CheckoutPanel,
@@ -29,6 +31,7 @@ const Checkout = () => {
     confirmEmail: '',
   });
   const [error, setError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const handleInputChange = (e) => {
     setFormData({
@@ -37,8 +40,9 @@ const Checkout = () => {
     });
   };
 
-  const handleComprar = (e) => {
+  const handleComprar = async (e) => {
     e.preventDefault();
+    setError('');
 
     // Validaciones
     if (!formData.nombre || !formData.apellido || !formData.telefono || !formData.email || !formData.confirmEmail) {
@@ -51,34 +55,42 @@ const Checkout = () => {
       return;
     }
 
-    // Generar un ID de orden aleatorio
-    const orderId = 'ORD-' + Math.random().toString(36).substr(2, 9).toUpperCase();
+    if (cart.length === 0) {
+      setError('Tu carrito está vacío.');
+      return;
+    }
 
-    // Guardar orden
-    const newOrder = {
-      id: orderId,
-      date: new Date().toISOString(),
-      items: cart,
-      total: totalPrice(),
-    };
+    setSubmitting(true);
 
-    const existingOrders = JSON.parse(localStorage.getItem(`orders_${user.email}`)) || [];
-    localStorage.setItem(`orders_${user.email}`, JSON.stringify([...existingOrders, newOrder]));
+    try {
+      const orderId = await createOrder({
+        user,
+        items: cart,
+        total: totalPrice(),
+        datos: { ...formData },
+      });
 
-    Swal.fire({
-      title: '¡Compra confirmada!',
-      html: `
-        <p>Gracias por tu compra, <strong>${formData.nombre}</strong>.</p>
-        <p>Tu número de orden es: <br/><b>${orderId}</b></p>
-        <p style="margin-top: 10px; font-size: 0.9em;">Hemos enviado el recibo a ${formData.email}</p>
-      `,
-      icon: 'success',
-      confirmButtonColor: 'var(--btn-primary)',
-      confirmButtonText: 'Ver mis órdenes',
-    }).then(() => {
+      const shortId = orderId.slice(0, 8).toUpperCase();
       clearCart();
+
+      await Swal.fire({
+        title: '¡Compra confirmada!',
+        html: `
+          <p>Gracias por tu compra, <strong>${formData.nombre}</strong>.</p>
+          <p>Tu número de orden es: <br/><b>#${shortId}</b></p>
+          <p style="margin-top: 10px; font-size: 0.9em;">Hemos enviado el recibo a ${formData.email}</p>
+        `,
+        icon: 'success',
+        confirmButtonColor: 'var(--btn-primary)',
+        confirmButtonText: 'Ver mis pedidos',
+      });
+
       navigate('/perfil');
-    });
+    } catch (err) {
+      setError(formatFirebaseError(err));
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   if (cart.length === 0) {
@@ -147,8 +159,8 @@ const Checkout = () => {
 
           {error && <FormError className="mt-3">{error}</FormError>}
 
-          <Button type="submit" variant="primary" className="mt-4 w-100 py-2">
-            Generar Orden de Compra
+          <Button type="submit" variant="primary" className="mt-4 w-100 py-2" disabled={submitting}>
+            {submitting ? 'Generando orden...' : 'Generar Orden de Compra'}
           </Button>
         </Form>
       </CheckoutPanel>

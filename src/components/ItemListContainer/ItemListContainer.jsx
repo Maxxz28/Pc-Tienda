@@ -6,6 +6,7 @@ import Item from '../Item/Item';
 import Spinner from '../Spinner/Spinner';
 import Seo from '../Seo/Seo';
 import { getProducts } from '../../services/products';
+import { buildRatingMap, getAllReviews } from '../../services/reviews';
 import { formatFirebaseError } from '../../utils/firebaseErrors';
 import {
   CatalogLayout,
@@ -56,6 +57,7 @@ const categories = [
 
 const ItemListContainer = () => {
   const [products, setProducts] = useState([]);
+  const [ratings, setRatings] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [sortOrder, setSortOrder] = useState('relevantes');
@@ -80,6 +82,14 @@ const ItemListContainer = () => {
         if (!cancelled) setError(formatFirebaseError(err));
       } finally {
         if (!cancelled) setLoading(false);
+      }
+
+      // Las reseñas son opcionales: si fallan, el catálogo igual se muestra.
+      try {
+        const reviews = await getAllReviews();
+        if (!cancelled) setRatings(buildRatingMap(reviews));
+      } catch (err) {
+        console.warn('No se pudieron cargar las reseñas:', err);
       }
     };
 
@@ -268,7 +278,7 @@ const ItemListContainer = () => {
               <Row xs={1} sm={2} xl={3} className="g-3">
                 {currentProducts.map((product) => (
                   <Col key={product.id}>
-                    <Item product={product} />
+                    <Item product={product} rating={ratings[product.id]} />
                   </Col>
                 ))}
               </Row>

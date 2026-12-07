@@ -1,36 +1,69 @@
-import { useContext, useMemo } from 'react';
-import { AuthContext } from '../context/auth';
-import { useNavigate } from 'react-router-dom';
+import { useContext, useEffect, useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Button } from 'react-bootstrap';
-import { FaSignOutAlt } from 'react-icons/fa';
+import { FaBoxOpen, FaHeart, FaSignOutAlt } from 'react-icons/fa';
+import Spinner from '../components/Spinner/Spinner';
 import Seo from '../components/Seo/Seo';
+import { AuthContext } from '../context/auth';
+import { getOrdersByUser, ORDER_STATUSES } from '../services/orders';
+import { formatDateTime } from '../utils/dates';
+import { formatFirebaseError } from '../utils/firebaseErrors';
 import {
   ProfileContainer,
   ProfileCard,
   ProfileHeader,
+  ProfileActions,
   OrdersList,
   OrderCard,
   OrderHeader,
+  OrderDate,
+  OrderStatus,
   OrderItems,
   OrderItemRow,
   OrderTotal,
+  OrderCustomer,
+  OrdersEmpty,
+  OrdersError,
 } from './Profile.styles';
 
 const Profile = () => {
   const { user, logout } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const orders = useMemo(() => {
-    if (!user) return [];
-    const savedOrders = JSON.parse(localStorage.getItem(`orders_${user.email}`)) || [];
-    // Ordenar por fecha, más recientes primero
-    return savedOrders.sort((a, b) => new Date(b.date) - new Date(a.date));
-  }, [user]);
+  const [orders, setOrders] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [reloadToken, setReloadToken] = useState(0);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadOrders = async () => {
+      if (!user?.uid) return;
+      setLoading(true);
+      setError(null);
+
+      try {
+        const data = await getOrdersByUser(user.uid);
+        if (!cancelled) setOrders(data);
+      } catch (err) {
+        if (!cancelled) setError(formatFirebaseError(err));
+      } finally {
+        if (!cancelled) setLoading(false);
+      }
+    };
+
+    loadOrders();
+    return () => { cancelled = true; };
+  }, [user?.uid, reloadToken]);
 
   const handleLogout = () => {
     logout();
     navigate('/');
   };
+
+  const getStatus = (estado) =>
+    ORDER_STATUSES.find((status) => status.id === estado) || ORDER_STATUSES[0];
 
   if (!user) return null;
 
@@ -43,37 +76,71 @@ const Profile = () => {
             <h2>Mi Perfil</h2>
             <p>{user.email}</p>
           </div>
-          <Button variant="danger" onClick={handleLogout}>
-            <FaSignOutAlt className="me-2" /> Cerrar Sesión
-          </Button>
+          <ProfileActions>
+            <Button as={Link} to="/favoritos" variant="secondary">
+              <FaHeart className="me-2" /> Mis favoritos
+            </Button>
+            <Button variant="danger" onClick={handleLogout}>
+              <FaSignOutAlt className="me-2" /> Cerrar Sesión
+            </Button>
+          </ProfileActions>
         </ProfileHeader>
 
-        <h3 className="mb-3" style={{ color: 'var(--text-color)' }}>Historial de Órdenes</h3>
+        <h3 className="mb-3" style={{ color: 'var(--text-color)' }}>Historial de compras</h3>
 
-        {orders.length === 0 ? (
-          <p style={{ color: 'var(--text-muted)' }}>Aún no has realizado ninguna compra.</p>
+        {loading ? (
+          <Spinner center size={34} label="Cargando tus compras..." />
+        ) : error ? (
+          <OrdersError>
+            <p>{error}</p>
+            <Button variant="primary" size="sm" onClick={() => setReloadToken((n) => n + 1)}>
+              Reintentar
+            </Button>
+          </OrdersError>
+        ) : orders.length === 0 ? (
+          <OrdersEmpty>
+            <FaBoxOpen size={34} />
+            <h4>Todavía no realizaste ninguna compra</h4>
+            <p>Cuando confirmes un pedido, va a aparecer acá con su estado.</p>
+            <Button as={Link} to="/productos" variant="primary">
+              Ver productos
+            </Button>
+          </OrdersEmpty>
         ) : (
           <OrdersList>
-            {orders.map((order) => (
-              <OrderCard key={order.id}>
-                <OrderHeader>
-                  <strong>Orden: {order.id}</strong>
-                  <span>{new Date(order.date).toLocaleDateString()}</span>
-                </OrderHeader>
-                <OrderItems>
-                  {order.items.map((item, index) => (
-                    <OrderItemRow key={index}>
-                      <span>{item.quantity}x {item.title}</span>
-                      <span>${item.price * item.quantity}</span>
-                    </OrderItemRow>
-                  ))}
-                </OrderItems>
-                <OrderTotal>
-                  <span>Total:</span>
-                  <span>${order.total}</span>
-                </OrderTotal>
-              </OrderCard>
-            ))}
+            {orders.map((order) => {
+              const status = getStatus(order.estado);
+
+              return (
+                <OrderCard key={order.id}>
+                  <OrderHeader>
+                    <div>
+                      <strong>Orden #{order.id.slice(0, 8).toUpperCase()}</strong>
+                      <OrderDate>{formatDateTime(order.creadoEn)}</OrderDate>
+                    </div>
+                    <OrderStatus $status={status.id}>{status.label}</OrderStatus>
+                  </OrderHeader>
+
+                  <OrderCustomer>
+                    Enviado a: {order.datos?.nombre} {order.datos?.apellido}
+                  </OrderCustomer>
+
+                  <OrderItems>
+                    {order.items.map((item, index) => (
+                      <OrderItemRow key={`${order.id}-${item.id}-${index}`}>
+                        <span>{item.quantity}x {item.title}</span>
+                        <span>${(item.price * item.quantity).toLocaleString('es-AR')}</span>
+                      </OrderItemRow>
+                    ))}
+                  </OrderItems>
+
+                  <OrderTotal>
+                    <span>Total:</span>
+                    <span>${order.total.toLocaleString('es-AR')}</span>
+                  </OrderTotal>
+                </OrderCard>
+              );
+            })}
           </OrdersList>
         )}
       </ProfileCard>

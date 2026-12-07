@@ -9,6 +9,7 @@ export const ItemCard = styled.article`
   display: flex;
   flex-direction: column;
   height: 100%;
+  position: relative;
 
   &:hover {
     transform: translateY(-5px);
@@ -35,6 +36,13 @@ export const ItemTitle = styled.h3`
   font-size: 1.1rem;
   margin: 0 0 0.5rem 0;
   color: var(--text-color);
+`;
+
+export const ItemRating = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
 `;
 
 export const ItemPrice = styled.p`

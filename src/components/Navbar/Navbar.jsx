@@ -1,9 +1,10 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { FaMoon, FaSun, FaUserAlt, FaSearch } from 'react-icons/fa';
+import { FaMoon, FaSun, FaUserAlt, FaSearch, FaHeart } from 'react-icons/fa';
 import CartWidget from './CartWidget';
 import { ThemeContext } from '../../context/theme';
 import { AuthContext } from '../../context/auth';
+import { FavoritesContext } from '../../context/favorites';
 import {
   NavRoot,
   NavContainer,
@@ -19,6 +20,8 @@ import {
   IconButton,
   AuthLink,
   AuthName,
+  FavoriteLink,
+  FavoriteBadge,
 } from './Navbar.styles';
 
 const getSearchFromUrl = () => new URLSearchParams(window.location.search).get('search') || '';
@@ -26,6 +29,7 @@ const getSearchFromUrl = () => new URLSearchParams(window.location.search).get('
 const Navbar = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
   const { isAuthenticated, isAdmin, user } = useContext(AuthContext);
+  const { count: favoritesCount } = useContext(FavoritesContext);
   const [searchTerm, setSearchTerm] = useState(getSearchFromUrl);
   const debounceRef = useRef(null);
   const navigate = useNavigate();
@@ -129,6 +133,11 @@ const Navbar = () => {
             </IconButton>
 
             <CartWidget />
+
+            <FavoriteLink as={Link} to="/favoritos" title="Mis favoritos" aria-label={`Mis favoritos (${favoritesCount})`}>
+              <FaHeart size={22} />
+              {favoritesCount > 0 && <FavoriteBadge>{favoritesCount}</FavoriteBadge>}
+            </FavoriteLink>
 
             {isAuthenticated ? (
               <AuthLink as={Link} to="/perfil" title="Mi Perfil">

@@ -168,3 +168,36 @@ export const AuthName = styled.span`
     display: none;
   }
 `;
+
+export const FavoriteLink = styled.span`
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--navbar-text-soft);
+  text-decoration: none;
+  transition: color 0.2s;
+
+  &:hover {
+    color: #fb7185;
+  }
+`;
+
+export const FavoriteBadge = styled.span`
+  position: absolute;
+  top: 2px;
+  right: 0;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 10px;
+  background-color: #e11d48;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: bold;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+`;
+

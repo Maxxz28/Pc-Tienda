@@ -12,9 +12,13 @@ import {
   FaTrash,
   FaDatabase,
   FaExclamationTriangle,
+  FaFileCsv,
+  FaBoxOpen,
+  FaClipboardList,
 } from 'react-icons/fa';
 import Spinner from '../components/Spinner/Spinner';
 import ProductFormModal from '../components/ProductFormModal/ProductFormModal';
+import AdminOrders from '../components/AdminOrders/AdminOrders';
 import Seo from '../components/Seo/Seo';
 import {
   getProducts,
@@ -23,7 +27,14 @@ import {
   deleteProduct,
   seedProducts,
 } from '../services/products';
+import {
+  decrementStockForOrder,
+  getAllOrders,
+  ORDER_STATUSES,
+  updateOrder,
+} from '../services/orders';
 import { formatFirebaseError } from '../utils/firebaseErrors';
+import { downloadCsv } from '../utils/csv';
 import {
   AdminContainer,
   AdminHeader,
@@ -45,6 +56,8 @@ import {
   ActionButton,
   AdminPagination,
   PaginationButtons,
+  AdminTabs,
+  TabButton,
 } from './Admin.styles';
 
 const PRODUCTS_PER_PAGE = 6;
@@ -72,6 +85,12 @@ const Admin = () => {
   const [deletingId, setDeletingId] = useState(null);
   const [seeding, setSeeding] = useState(false);
 
+  const [orders, setOrders] = useState([]);
+  const [ordersLoading, setOrdersLoading] = useState(true);
+  const [ordersError, setOrdersError] = useState(null);
+  const [savingOrderId, setSavingOrderId] = useState(null);
+  const [activeTab, setActiveTab] = useState('productos');
+
   useEffect(() => {
     let cancelled = false;
 
@@ -89,6 +108,26 @@ const Admin = () => {
     };
 
     loadProducts();
+    return () => { cancelled = true; };
+  }, [refreshToken]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadOrders = async () => {
+      setOrdersLoading(true);
+      setOrdersError(null);
+      try {
+        const data = await getAllOrders();
+        if (!cancelled) setOrders(data);
+      } catch (error) {
+        if (!cancelled) setOrdersError(formatFirebaseError(error));
+      } finally {
+        if (!cancelled) setOrdersLoading(false);
+      }
+    };
+
+    loadOrders();
     return () => { cancelled = true; };
   }, [refreshToken]);
 
@@ -201,6 +240,64 @@ const Admin = () => {
   };
 
   const outOfStock = products.filter((product) => product.stock === 0).length;
+  const pendingOrders = orders.filter((order) => order.estado === 'pendiente').length;
+  const validOrders = orders.filter((order) => order.estado !== 'cancelado');
+  const totalRevenue = validOrders.reduce((acc, order) => acc + order.total, 0);
+
+  const now = new Date();
+  const monthlyRevenue = validOrders
+    .filter((order) => order.creadoEn
+      && order.creadoEn.getMonth() === now.getMonth()
+      && order.creadoEn.getFullYear() === now.getFullYear())
+    .reduce((acc, order) => acc + order.total, 0);
+
+  const formatCurrency = (value) => `$${value.toLocaleString('es-AR')}`;
+
+  const handleExportProducts = () => {
+    downloadCsv(
+      'productos-pc-tienda.csv',
+      ['ID', 'Producto', 'Categoría', 'Subcategoría', 'Precio', 'Stock'],
+      products.map((product) => [
+        product.id,
+        product.title,
+        product.category,
+        product.subcategory || '',
+        product.price,
+        product.stock,
+      ])
+    );
+  };
+
+  const handleOrderStatusChange = async (order, nextStatus) => {
+    setSavingOrderId(order.id);
+
+    try {
+      const updates = { estado: nextStatus };
+
+      // La primera vez que un pedido pasa a "Enviado", descontamos el stock.
+      if (nextStatus === 'enviado' && !order.stockDescontado) {
+        await decrementStockForOrder(order);
+        updates.stockDescontado = true;
+      }
+
+      await updateOrder(order.id, updates);
+
+      const label = ORDER_STATUSES.find((status) => status.id === nextStatus)?.label || nextStatus;
+      toast.success(`Pedido #${order.id.slice(0, 8).toUpperCase()} actualizado a "${label}".`);
+
+      setOrders((prev) => prev.map((item) => (
+        item.id === order.id
+          ? { ...item, ...updates, actualizadoEn: new Date() }
+          : item
+      )));
+
+      if (updates.stockDescontado) refresh();
+    } catch (error) {
+      toast.error(formatFirebaseError(error));
+    } finally {
+      setSavingOrderId(null);
+    }
+  };
 
   return (
     <AdminContainer>
@@ -212,9 +309,19 @@ const Admin = () => {
           <p>Gestioná el catálogo completo de la tienda. Sesión: <strong>{user?.name}</strong></p>
         </div>
 
-        <Button variant="primary" className="d-inline-flex align-items-center gap-2 text-nowrap" onClick={openCreateModal}>
-          <FaPlus size={14} /> Agregar producto
-        </Button>
+        <div className="d-flex gap-2 flex-wrap">
+          <Button
+            variant="secondary"
+            className="d-inline-flex align-items-center gap-2 text-nowrap"
+            onClick={handleExportProducts}
+            disabled={products.length === 0}
+          >
+            <FaFileCsv size={14} /> Exportar catálogo
+          </Button>
+          <Button variant="primary" className="d-inline-flex align-items-center gap-2 text-nowrap" onClick={openCreateModal}>
+            <FaPlus size={14} /> Agregar producto
+          </Button>
+        </div>
       </AdminHeader>
 
       <AdminStats>
@@ -227,25 +334,56 @@ const Admin = () => {
           <StatLabel>Sin stock</StatLabel>
         </AdminStat>
         <AdminStat>
-          <StatValue>{filteredProducts.length}</StatValue>
-          <StatLabel>Resultados</StatLabel>
+          <StatValue>{orders.length}</StatValue>
+          <StatLabel>Pedidos</StatLabel>
+        </AdminStat>
+        <AdminStat>
+          <StatValue>{pendingOrders}</StatValue>
+          <StatLabel>Pendientes</StatLabel>
+        </AdminStat>
+        <AdminStat>
+          <StatValue>{formatCurrency(totalRevenue)}</StatValue>
+          <StatLabel>Ventas totales</StatLabel>
+        </AdminStat>
+        <AdminStat>
+          <StatValue>{formatCurrency(monthlyRevenue)}</StatValue>
+          <StatLabel>Ventas del mes</StatLabel>
         </AdminStat>
       </AdminStats>
 
-      <AdminToolbar>
-        <SearchWrapper>
-          <FaSearch size={14} />
-          <input
-            type="search"
-            placeholder="Buscar por nombre o categoría..."
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            aria-label="Buscar productos"
-          />
-        </SearchWrapper>
-      </AdminToolbar>
+      <AdminTabs>
+        <TabButton
+          type="button"
+          $active={activeTab === 'productos'}
+          onClick={() => setActiveTab('productos')}
+        >
+          <FaBoxOpen size={14} /> Productos <span>{products.length}</span>
+        </TabButton>
+        <TabButton
+          type="button"
+          $active={activeTab === 'pedidos'}
+          onClick={() => setActiveTab('pedidos')}
+        >
+          <FaClipboardList size={14} /> Pedidos <span>{orders.length}</span>
+        </TabButton>
+      </AdminTabs>
 
-      {loading ? (
+      {activeTab === 'productos' ? (
+        <>
+          <AdminToolbar>
+            <SearchWrapper>
+              <FaSearch size={14} />
+              <input
+                type="search"
+                placeholder="Buscar por nombre o categoría..."
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                aria-label="Buscar productos"
+              />
+            </SearchWrapper>
+          </AdminToolbar>
+
+          {loading ? (
         <Spinner center size={38} label="Cargando productos..." />
       ) : loadError ? (
         <AdminError>
@@ -358,6 +496,17 @@ const Admin = () => {
             </AdminPagination>
           )}
         </>
+      )}
+        </>
+      ) : (
+        <AdminOrders
+          orders={orders}
+          loading={ordersLoading}
+          error={ordersError}
+          savingId={savingOrderId}
+          onStatusChange={handleOrderStatusChange}
+          onRefresh={refresh}
+        />
       )}
 
       <ProductFormModal

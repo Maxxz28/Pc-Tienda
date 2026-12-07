@@ -32,5 +32,56 @@ service cloud.firestore {
         && request.resource.data.rol == resource.data.rol;
       allow delete: if false;
     }
+
+    // Pedidos: cada usuario ve los suyos y el admin ve todos.
+    // Solo el admin puede cambiar el estado o borrarlos.
+    match /pedidos/{pedidoId} {
+      allow read: if isAdmin()
+        || (request.auth != null && resource.data.userId == request.auth.uid);
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.estado == 'pendiente'
+        && request.resource.data.stockDescontado == false
+        && request.resource.data.items is list
+        && request.resource.data.total is number;
+      allow update, delete: if isAdmin();
+    }
+
+    // Favoritos: cada usuario gestiona los suyos y el admin puede leerlos.
+    match /favoritos/{favoritoId} {
+      allow read: if isAdmin()
+        || (request.auth != null && resource.data.userId == request.auth.uid);
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.productId is string;
+      allow delete: if request.auth != null
+        && resource.data.userId == request.auth.uid;
+      allow update: if false;
+    }
+
+    // Reseñas: lectura pública. Cada usuario puede crear, editar y borrar
+    // únicamente la suya. El admin puede borrar cualquiera.
+    match /resenas/{resenaId} {
+      allow read: if true;
+      allow create: if request.auth != null
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.productId is string
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() <= 500;
+      allow update: if request.auth != null
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.productId == resource.data.productId
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.comment is string
+        && request.resource.data.comment.size() <= 500;
+      allow delete: if isAdmin()
+        || (request.auth != null && resource.data.userId == request.auth.uid);
+    }
   }
 }
