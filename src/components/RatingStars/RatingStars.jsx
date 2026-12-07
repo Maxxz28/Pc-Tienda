@@ -22,7 +22,7 @@ const RatingStars = ({
         })}
       </span>
       {showValue && count > 0 && <RatingValue>{value.toFixed(1)}</RatingValue>}
-      {showCount && <RatingCount>({count})</RatingCount>}
+      {showCount && count > 0 && <RatingCount>({count})</RatingCount>}
     </StarsRow>
   );
 };
