@@ -15,10 +15,18 @@ import {
   FaFileCsv,
   FaBoxOpen,
   FaClipboardList,
+  FaChartPie,
+  FaStar,
+  FaUsers,
+  FaTag,
 } from 'react-icons/fa';
 import Spinner from '../components/Spinner/Spinner';
 import ProductFormModal from '../components/ProductFormModal/ProductFormModal';
 import AdminOrders from '../components/AdminOrders/AdminOrders';
+import AdminDashboard from '../components/AdminDashboard/AdminDashboard';
+import AdminReviews from '../components/AdminReviews/AdminReviews';
+import AdminCustomers from '../components/AdminCustomers/AdminCustomers';
+import AdminCoupons from '../components/AdminCoupons/AdminCoupons';
 import Seo from '../components/Seo/Seo';
 import {
   getProducts,
@@ -31,8 +39,12 @@ import {
   decrementStockForOrder,
   getAllOrders,
   ORDER_STATUSES,
+  restoreStockForOrder,
   updateOrder,
 } from '../services/orders';
+import { deleteReview, getAllReviews } from '../services/reviews';
+import { getAllUsers } from '../services/users';
+import { getCoupons } from '../services/coupons';
 import { formatFirebaseError } from '../utils/firebaseErrors';
 import { downloadCsv } from '../utils/csv';
 import {
@@ -89,7 +101,20 @@ const Admin = () => {
   const [ordersLoading, setOrdersLoading] = useState(true);
   const [ordersError, setOrdersError] = useState(null);
   const [savingOrderId, setSavingOrderId] = useState(null);
-  const [activeTab, setActiveTab] = useState('productos');
+
+  const [reviews, setReviews] = useState([]);
+  const [reviewsLoading, setReviewsLoading] = useState(true);
+  const [reviewsError, setReviewsError] = useState(null);
+
+  const [customers, setCustomers] = useState([]);
+  const [customersLoading, setCustomersLoading] = useState(true);
+  const [customersError, setCustomersError] = useState(null);
+
+  const [coupons, setCoupons] = useState([]);
+  const [couponsLoading, setCouponsLoading] = useState(true);
+  const [couponsError, setCouponsError] = useState(null);
+
+  const [activeTab, setActiveTab] = useState('resumen');
 
   useEffect(() => {
     let cancelled = false;
@@ -128,6 +153,66 @@ const Admin = () => {
     };
 
     loadOrders();
+    return () => { cancelled = true; };
+  }, [refreshToken]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadReviews = async () => {
+      setReviewsLoading(true);
+      setReviewsError(null);
+      try {
+        const data = await getAllReviews();
+        if (!cancelled) setReviews(data);
+      } catch (error) {
+        if (!cancelled) setReviewsError(formatFirebaseError(error));
+      } finally {
+        if (!cancelled) setReviewsLoading(false);
+      }
+    };
+
+    loadReviews();
+    return () => { cancelled = true; };
+  }, [refreshToken]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadCustomers = async () => {
+      setCustomersLoading(true);
+      setCustomersError(null);
+      try {
+        const data = await getAllUsers();
+        if (!cancelled) setCustomers(data);
+      } catch (error) {
+        if (!cancelled) setCustomersError(formatFirebaseError(error));
+      } finally {
+        if (!cancelled) setCustomersLoading(false);
+      }
+    };
+
+    loadCustomers();
+    return () => { cancelled = true; };
+  }, [refreshToken]);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadCoupons = async () => {
+      setCouponsLoading(true);
+      setCouponsError(null);
+      try {
+        const data = await getCoupons();
+        if (!cancelled) setCoupons(data);
+      } catch (error) {
+        if (!cancelled) setCouponsError(formatFirebaseError(error));
+      } finally {
+        if (!cancelled) setCouponsLoading(false);
+      }
+    };
+
+    loadCoupons();
     return () => { cancelled = true; };
   }, [refreshToken]);
 
@@ -280,6 +365,12 @@ const Admin = () => {
         updates.stockDescontado = true;
       }
 
+      // Si un pedido ya descontó stock y se cancela, devolvemos las unidades.
+      if (nextStatus === 'cancelado' && order.stockDescontado) {
+        await restoreStockForOrder(order);
+        updates.stockDescontado = false;
+      }
+
       await updateOrder(order.id, updates);
 
       const label = ORDER_STATUSES.find((status) => status.id === nextStatus)?.label || nextStatus;
@@ -291,11 +382,34 @@ const Admin = () => {
           : item
       )));
 
-      if (updates.stockDescontado) refresh();
+      if (updates.stockDescontado !== undefined) refresh();
     } catch (error) {
       toast.error(formatFirebaseError(error));
     } finally {
       setSavingOrderId(null);
+    }
+  };
+
+  const handleDeleteReview = async (review) => {
+    const result = await Swal.fire({
+      title: '¿Eliminar reseña?',
+      text: 'La opinión se va a borrar del producto. Esta acción no se puede deshacer.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, eliminar',
+      cancelButtonText: 'Cancelar',
+      ...swalTheme,
+      confirmButtonColor: '#dc2626',
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+      await deleteReview(review.productId, review.userId);
+      toast.success('Reseña eliminada.');
+      refresh();
+    } catch (error) {
+      toast.error(formatFirebaseError(error));
     }
   };
 
@@ -354,6 +468,13 @@ const Admin = () => {
       <AdminTabs>
         <TabButton
           type="button"
+          $active={activeTab === 'resumen'}
+          onClick={() => setActiveTab('resumen')}
+        >
+          <FaChartPie size={14} /> Resumen
+        </TabButton>
+        <TabButton
+          type="button"
           $active={activeTab === 'productos'}
           onClick={() => setActiveTab('productos')}
         >
@@ -366,9 +487,39 @@ const Admin = () => {
         >
           <FaClipboardList size={14} /> Pedidos <span>{orders.length}</span>
         </TabButton>
+        <TabButton
+          type="button"
+          $active={activeTab === 'resenas'}
+          onClick={() => setActiveTab('resenas')}
+        >
+          <FaStar size={14} /> Reseñas <span>{reviews.length}</span>
+        </TabButton>
+        <TabButton
+          type="button"
+          $active={activeTab === 'clientes'}
+          onClick={() => setActiveTab('clientes')}
+        >
+          <FaUsers size={14} /> Clientes <span>{customers.length}</span>
+        </TabButton>
+        <TabButton
+          type="button"
+          $active={activeTab === 'cupones'}
+          onClick={() => setActiveTab('cupones')}
+        >
+          <FaTag size={14} /> Cupones <span>{coupons.length}</span>
+        </TabButton>
       </AdminTabs>
 
-      {activeTab === 'productos' ? (
+      {activeTab === 'resumen' && (
+        <AdminDashboard
+          products={products}
+          orders={orders}
+          customers={customers}
+          reviews={reviews}
+        />
+      )}
+
+      {activeTab === 'productos' && (
         <>
           <AdminToolbar>
             <SearchWrapper>
@@ -498,13 +649,45 @@ const Admin = () => {
         </>
       )}
         </>
-      ) : (
+      )}
+
+      {activeTab === 'pedidos' && (
         <AdminOrders
           orders={orders}
           loading={ordersLoading}
           error={ordersError}
           savingId={savingOrderId}
           onStatusChange={handleOrderStatusChange}
+          onRefresh={refresh}
+        />
+      )}
+
+      {activeTab === 'resenas' && (
+        <AdminReviews
+          reviews={reviews}
+          products={products}
+          loading={reviewsLoading}
+          error={reviewsError}
+          onRefresh={refresh}
+          onDelete={handleDeleteReview}
+        />
+      )}
+
+      {activeTab === 'clientes' && (
+        <AdminCustomers
+          customers={customers}
+          orders={orders}
+          loading={customersLoading}
+          error={customersError}
+          onRefresh={refresh}
+        />
+      )}
+
+      {activeTab === 'cupones' && (
+        <AdminCoupons
+          coupons={coupons}
+          loading={couponsLoading}
+          error={couponsError}
           onRefresh={refresh}
         />
       )}

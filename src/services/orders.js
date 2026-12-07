@@ -35,6 +35,9 @@ const normalizeOrder = (snapshot) => {
     userName: data.userName ?? '',
     userEmail: data.userEmail ?? '',
     items: Array.isArray(data.items) ? data.items : [],
+    subtotal: Number(data.subtotal) || Number(data.total) || 0,
+    descuento: Number(data.descuento) || 0,
+    cupon: data.cupon ?? null,
     total: Number(data.total) || 0,
     datos: data.datos ?? {},
     estado: data.estado ?? 'pendiente',
@@ -47,7 +50,7 @@ const normalizeOrder = (snapshot) => {
 const sortNewestFirst = (a, b) =>
   (b.creadoEn?.getTime() || 0) - (a.creadoEn?.getTime() || 0);
 
-export const createOrder = async ({ user, items, total, datos }) => {
+export const createOrder = async ({ user, items, subtotal, descuento = 0, cupon = null, total, datos }) => {
   const ref = await addDoc(collection(db, ORDERS_COLLECTION), {
     userId: user.uid,
     userName: user.name,
@@ -59,6 +62,9 @@ export const createOrder = async ({ user, items, total, datos }) => {
       quantity,
       image,
     })),
+    subtotal: Number(subtotal) || Number(total) || 0,
+    descuento: Number(descuento) || 0,
+    cupon: cupon || null,
     total,
     datos,
     estado: 'pendiente',
@@ -68,6 +74,60 @@ export const createOrder = async ({ user, items, total, datos }) => {
   });
 
   return ref.id;
+};
+
+/**
+ * Revisa el stock actual de cada producto del carrito y devuelve
+ * los que ya no alcanzan para la cantidad pedida.
+ */
+export const validateStock = async (items = []) => {
+  const checks = await Promise.all(items.map(async (item) => {
+    const snapshot = await getDoc(doc(db, 'productos', item.id));
+    const available = snapshot.exists() ? Number(snapshot.data().stock) || 0 : 0;
+
+    return {
+      id: item.id,
+      title: item.title,
+      requested: Number(item.quantity) || 0,
+      available,
+    };
+  }));
+
+  return checks.filter((item) => item.requested > item.available);
+};
+
+export const getOrderById = async (id) => {
+  const snapshot = await getDoc(doc(db, ORDERS_COLLECTION, id));
+  return snapshot.exists() ? normalizeOrder(snapshot) : null;
+};
+
+/**
+ * Cancela un pedido propio siempre que siga pendiente.
+ * El stock recién se descuenta al pasar a "enviado", así que
+ * cancelar un pedido pendiente no modifica unidades.
+ */
+export const cancelOrderByUser = async (orderId, uid) => {
+  const ref = doc(db, ORDERS_COLLECTION, orderId);
+  const snapshot = await getDoc(ref);
+
+  if (!snapshot.exists()) {
+    throw new Error('El pedido ya no existe.');
+  }
+
+  const order = snapshot.data();
+
+  if (order.userId !== uid) {
+    throw new Error('No podés cancelar un pedido que no es tuyo.');
+  }
+
+  if (order.estado !== 'pendiente') {
+    throw new Error('Solo podés cancelar pedidos que todavía están pendientes.');
+  }
+
+  await updateDoc(ref, {
+    estado: 'cancelado',
+    actualizadoEn: serverTimestamp(),
+  });
 };
 
 export const getOrdersByUser = async (uid) => {
@@ -101,6 +161,26 @@ export const decrementStockForOrder = async (order) => {
 
     const currentStock = Number(snapshot.data().stock) || 0;
     batch.update(ref, { stock: Math.max(0, currentStock - item.quantity) });
+  }
+
+  await batch.commit();
+};
+
+/**
+ * Devuelve al catálogo las unidades de un pedido que ya había
+ * descontado stock (por ejemplo, cuando se cancela un envío).
+ */
+export const restoreStockForOrder = async (order) => {
+  const batch = writeBatch(db);
+
+  for (const item of order.items) {
+    if (!item.id) continue;
+    const ref = doc(db, 'productos', item.id);
+    const snapshot = await getDoc(ref);
+    if (!snapshot.exists()) continue;
+
+    const currentStock = Number(snapshot.data().stock) || 0;
+    batch.update(ref, { stock: currentStock + (Number(item.quantity) || 0) });
   }
 
   await batch.commit();

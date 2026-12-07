@@ -82,3 +82,39 @@ export const UserInfoBadge = styled.div`
   align-items: center;
   gap: 1rem;
 `;
+
+export const CouponBox = styled.div`
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+  margin-bottom: 1rem;
+`;
+
+export const CouponRow = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+
+  input {
+    flex: 1;
+  }
+`;
+
+export const CouponMessage = styled.p`
+  margin: 0.5rem 0 0;
+  font-size: 0.82rem;
+  color: ${({ $error }) => ($error ? 'var(--btn-danger)' : 'var(--success-color)')};
+`;
+
+export const SummaryLine = styled.div`
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  color: var(--text-color);
+  margin-bottom: 0.4rem;
+`;
+
+export const DiscountValue = styled.span`
+  color: var(--success-color);
+  font-weight: 600;
+`;

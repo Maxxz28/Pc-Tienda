@@ -152,3 +152,11 @@ export const OrderTotal = styled.div`
   color: var(--price-color);
   font-size: 1.1rem;
 `;
+
+export const OrderFooter = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 0.75rem;
+`;

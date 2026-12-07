@@ -1,11 +1,13 @@
 import { useContext, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button } from 'react-bootstrap';
+import Swal from 'sweetalert2';
+import { toast } from 'react-toastify';
 import { FaBoxOpen, FaHeart, FaSignOutAlt } from 'react-icons/fa';
 import Spinner from '../components/Spinner/Spinner';
 import Seo from '../components/Seo/Seo';
 import { AuthContext } from '../context/auth';
-import { getOrdersByUser, ORDER_STATUSES } from '../services/orders';
+import { cancelOrderByUser, getOrdersByUser, ORDER_STATUSES } from '../services/orders';
 import { formatDateTime } from '../utils/dates';
 import { formatFirebaseError } from '../utils/firebaseErrors';
 import {
@@ -24,6 +26,7 @@ import {
   OrderCustomer,
   OrdersEmpty,
   OrdersError,
+  OrderFooter,
 } from './Profile.styles';
 
 const Profile = () => {
@@ -34,6 +37,7 @@ const Profile = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [reloadToken, setReloadToken] = useState(0);
+  const [cancelingId, setCancelingId] = useState(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -64,6 +68,33 @@ const Profile = () => {
 
   const getStatus = (estado) =>
     ORDER_STATUSES.find((status) => status.id === estado) || ORDER_STATUSES[0];
+
+  const handleCancel = async (order) => {
+    const result = await Swal.fire({
+      title: '¿Cancelar pedido?',
+      text: `Vas a cancelar la orden #${order.id.slice(0, 8).toUpperCase()}. Esta acción no se puede deshacer.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'Sí, cancelar',
+      cancelButtonText: 'Volver',
+      confirmButtonColor: '#dc2626',
+    });
+
+    if (!result.isConfirmed) return;
+
+    setCancelingId(order.id);
+    try {
+      await cancelOrderByUser(order.id, user.uid);
+      setOrders((prev) => prev.map((item) => (
+        item.id === order.id ? { ...item, estado: 'cancelado' } : item
+      )));
+      toast.success('Pedido cancelado.');
+    } catch (err) {
+      toast.error(formatFirebaseError(err));
+    } finally {
+      setCancelingId(null);
+    }
+  };
 
   if (!user) return null;
 
@@ -134,10 +165,32 @@ const Profile = () => {
                     ))}
                   </OrderItems>
 
+                  {order.descuento > 0 && (
+                    <OrderItemRow>
+                      <span>Descuento{order.cupon ? ` (${order.cupon})` : ''}</span>
+                      <span style={{ color: 'var(--success-color)' }}>
+                        -${order.descuento.toLocaleString('es-AR')}
+                      </span>
+                    </OrderItemRow>
+                  )}
+
                   <OrderTotal>
                     <span>Total:</span>
                     <span>${order.total.toLocaleString('es-AR')}</span>
                   </OrderTotal>
+
+                  {order.estado === 'pendiente' && (
+                    <OrderFooter>
+                      <Button
+                        variant="outline-danger"
+                        size="sm"
+                        onClick={() => handleCancel(order)}
+                        disabled={cancelingId === order.id}
+                      >
+                        {cancelingId === order.id ? 'Cancelando...' : 'Cancelar pedido'}
+                      </Button>
+                    </OrderFooter>
+                  )}
                 </OrderCard>
               );
             })}

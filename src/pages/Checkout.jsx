@@ -1,11 +1,14 @@
-import { useContext, useState } from 'react';
+import { useContext, useMemo, useState } from 'react';
 import { AuthContext } from '../context/auth';
 import { CartContext } from '../context/cart';
 import { Link, useNavigate } from 'react-router-dom';
 import { Button, Form, Row, Col } from 'react-bootstrap';
 import Swal from 'sweetalert2';
+import { toast } from 'react-toastify';
+import { FaTag, FaTimes } from 'react-icons/fa';
 import Seo from '../components/Seo/Seo';
-import { createOrder } from '../services/orders';
+import { createOrder, validateStock } from '../services/orders';
+import { calculateDiscount, getCouponByCode } from '../services/coupons';
 import { formatFirebaseError } from '../utils/firebaseErrors';
 import {
   CheckoutContainer,
@@ -16,7 +19,14 @@ import {
   SummaryItemTitle,
   SummaryTotal,
   UserInfoBadge,
+  CouponBox,
+  CouponRow,
+  CouponMessage,
+  SummaryLine,
+  DiscountValue,
 } from './Checkout.styles';
+
+const EMAIL_ENDPOINT = '/api/send-receipt';
 
 const Checkout = () => {
   const { user, logout } = useContext(AuthContext);
@@ -30,14 +40,95 @@ const Checkout = () => {
     email: '',
     confirmEmail: '',
   });
+  const [couponCode, setCouponCode] = useState('');
+  const [coupon, setCoupon] = useState(null);
+  const [couponMessage, setCouponMessage] = useState('');
+  const [checkingCoupon, setCheckingCoupon] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+
+  const subtotal = totalPrice();
+  const discount = useMemo(
+    () => calculateDiscount(coupon, subtotal),
+    [coupon, subtotal]
+  );
+  const finalTotal = Math.max(0, subtotal - discount);
 
   const handleInputChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
+  };
+
+  const handleApplyCoupon = async () => {
+    const code = couponCode.trim();
+    if (!code) {
+      setCouponMessage('Ingresá un código de cupón.');
+      return;
+    }
+
+    setCheckingCoupon(true);
+    setCouponMessage('');
+
+    try {
+      const found = await getCouponByCode(code);
+
+      if (!found) {
+        setCoupon(null);
+        setCouponMessage('El cupón no existe o ya no está activo.');
+        return;
+      }
+
+      setCoupon(found);
+      setCouponCode(found.codigo);
+      toast.success(`Cupón ${found.codigo} aplicado.`);
+    } catch (err) {
+      setCouponMessage(formatFirebaseError(err));
+    } finally {
+      setCheckingCoupon(false);
+    }
+  };
+
+  const handleRemoveCoupon = () => {
+    setCoupon(null);
+    setCouponCode('');
+    setCouponMessage('');
+  };
+
+  const sendReceipt = async ({ orderId }) => {
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6000);
+
+      const response = await fetch(EMAIL_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          to: formData.email,
+          nombre: formData.nombre,
+          orderId: orderId.slice(0, 8).toUpperCase(),
+          items: cart.map((item) => ({
+            title: item.title,
+            quantity: item.quantity,
+            price: item.price,
+          })),
+          subtotal,
+          descuento: discount,
+          cupon: coupon?.codigo || null,
+          total: finalTotal,
+        }),
+      });
+
+      clearTimeout(timer);
+
+      if (!response.ok) return false;
+      const data = await response.json();
+      return Boolean(data?.sent);
+    } catch {
+      return false;
+    }
   };
 
   const handleComprar = async (e) => {
@@ -63,14 +154,29 @@ const Checkout = () => {
     setSubmitting(true);
 
     try {
+      const shortages = await validateStock(cart);
+
+      if (shortages.length > 0) {
+        const detail = shortages
+          .map((item) => `${item.title} (quedan ${item.available})`)
+          .join(', ');
+        setError(`No hay stock suficiente para: ${detail}. Ajustá las cantidades e intentá de nuevo.`);
+        return;
+      }
+
       const orderId = await createOrder({
         user,
         items: cart,
-        total: totalPrice(),
+        subtotal,
+        descuento: discount,
+        cupon: coupon?.codigo || null,
+        total: finalTotal,
         datos: { ...formData },
       });
 
       const shortId = orderId.slice(0, 8).toUpperCase();
+      const emailSent = await sendReceipt({ orderId });
+
       clearCart();
 
       await Swal.fire({
@@ -78,7 +184,12 @@ const Checkout = () => {
         html: `
           <p>Gracias por tu compra, <strong>${formData.nombre}</strong>.</p>
           <p>Tu número de orden es: <br/><b>#${shortId}</b></p>
-          <p style="margin-top: 10px; font-size: 0.9em;">Hemos enviado el recibo a ${formData.email}</p>
+          ${discount > 0 ? `<p style="font-size: 0.9em;">Cupón <b>${coupon.codigo}</b> aplicado: -$${discount.toLocaleString('es-AR')}</p>` : ''}
+          <p style="margin-top: 10px; font-size: 0.9em;">${
+            emailSent
+              ? `Te enviamos el recibo a ${formData.email}`
+              : 'Guardamos tu compra. Podés ver el recibo en “Mis pedidos”.'
+          }</p>
         `,
         icon: 'success',
         confirmButtonColor: 'var(--btn-primary)',
@@ -172,13 +283,52 @@ const Checkout = () => {
           {cart.map((item) => (
             <SummaryItem key={item.id}>
               <SummaryItemTitle>{item.quantity}x {item.title}</SummaryItemTitle>
-              <span>${item.price * item.quantity}</span>
+              <span>${(item.price * item.quantity).toLocaleString('es-AR')}</span>
             </SummaryItem>
           ))}
         </SummaryList>
+
+        <CouponBox>
+          <CouponRow>
+            <FaTag size={14} />
+            <Form.Control
+              type="text"
+              value={couponCode}
+              onChange={(event) => setCouponCode(event.target.value.toUpperCase())}
+              placeholder="Código de descuento"
+              aria-label="Código de descuento"
+              disabled={Boolean(coupon)}
+            />
+            {coupon ? (
+              <Button variant="outline-secondary" size="sm" onClick={handleRemoveCoupon} aria-label="Quitar cupón">
+                <FaTimes size={12} />
+              </Button>
+            ) : (
+              <Button variant="secondary" size="sm" onClick={handleApplyCoupon} disabled={checkingCoupon}>
+                {checkingCoupon ? '...' : 'Aplicar'}
+              </Button>
+            )}
+          </CouponRow>
+          {couponMessage && <CouponMessage $error>{couponMessage}</CouponMessage>}
+          {coupon && !couponMessage && (
+            <CouponMessage>Cupón <strong>{coupon.codigo}</strong> activo.</CouponMessage>
+          )}
+        </CouponBox>
+
+        <SummaryLine>
+          <span>Subtotal</span>
+          <span>${subtotal.toLocaleString('es-AR')}</span>
+        </SummaryLine>
+        {discount > 0 && (
+          <SummaryLine>
+            <span>Descuento</span>
+            <DiscountValue>-${discount.toLocaleString('es-AR')}</DiscountValue>
+          </SummaryLine>
+        )}
+
         <SummaryTotal>
           <span>Total a pagar:</span>
-          <span>${totalPrice()}</span>
+          <span>${finalTotal.toLocaleString('es-AR')}</span>
         </SummaryTotal>
         <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', textAlign: 'center', margin: 0 }}>
           Pagos 100% seguros y encriptados.

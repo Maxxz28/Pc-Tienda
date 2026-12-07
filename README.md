@@ -1,6 +1,6 @@
 # PC-Tienda — E-commerce de hardware
 
-Aplicación de comercio electrónico desarrollada con **React + Vite** para la venta de componentes de PC, periféricos y monitores. Incluye catálogo con búsqueda y paginación, carrito de compras, autenticación de usuarios y un panel de administración con CRUD completo de productos.
+Aplicación de comercio electrónico desarrollada con **React + Vite** para la venta de componentes de PC, periféricos y monitores. Incluye catálogo con búsqueda y paginación, carrito de compras, autenticación de usuarios, pedidos, favoritos, reseñas, cupones de descuento y un panel de administración con métricas, gráficos y exportación a CSV.
 
 ## Demo
 
@@ -32,7 +32,10 @@ Aplicación de comercio electrónico desarrollada con **React + Vite** para la v
 - Cada compra se guarda en la colección `pedidos` con sus productos, total, datos de envío y fecha.
 - Historial de compras en `/perfil` con el estado de cada pedido.
 - Estados: pendiente, enviado, entregado y cancelado.
+- El cliente puede cancelar su pedido mientras siga **pendiente**.
+- Al confirmar la compra se valida el stock real de cada producto para no vender de más.
 - Cuando el admin marca un pedido como “enviado”, el stock se descuenta automáticamente una sola vez.
+- Si un pedido con stock descontado se cancela, las unidades vuelven al catálogo.
 
 ### Autenticación
 - Registro e inicio de sesión contra **Firebase Authentication**.
@@ -42,14 +45,17 @@ Aplicación de comercio electrónico desarrollada con **React + Vite** para la v
 - Panel de administración restringido al rol `admin`.
 
 ### Panel de administración
+- **Resumen** con métricas, ventas de los últimos 6 meses en gráfico de barras y ranking de productos más vendidos.
 - Alta de productos con formulario controlado y validaciones (nombre, precio > 0, stock ≥ 0, descripción e imagen).
 - Edición completa de productos existentes.
 - Eliminación con modal de confirmación.
 - Importación inicial del catálogo de ejemplo a Firestore.
 - Búsqueda en vivo y paginación.
 - Pestaña de pedidos con filtro por estado, búsqueda y detalle completo de cada compra.
-- Cambio de estado de los pedidos y descuento automático de stock.
-- Métricas de ventas totales, ventas del mes y pedidos pendientes.
+- Cambio de estado de los pedidos, descuento de stock al enviar y reposición al cancelar.
+- **Reseñas**: moderación de todas las opiniones con opción de eliminarlas.
+- **Clientes**: listado de usuarios registrados con cantidad de pedidos, total gastado y último pedido.
+- **Cupones**: alta, activación/desactivación y eliminación de códigos de descuento.
 - Exportación del catálogo y de los pedidos a CSV.
 - Indicadores de carga (spinners) y mensajes de error claros.
 
@@ -62,6 +68,18 @@ Aplicación de comercio electrónico desarrollada con **React + Vite** para la v
 - Puntuación de 1 a 5 estrellas y comentario en cada producto.
 - Promedio de estrellas visible en las tarjetas y en el detalle.
 - Cada usuario puede editar o eliminar su propia reseña.
+- El admin puede moderar y borrar cualquier reseña desde el panel.
+
+### Cupones
+- Códigos de descuento por porcentaje o monto fijo.
+- Se aplican desde el checkout antes de generar la orden.
+- El descuento queda guardado en el pedido junto al código usado.
+- El admin puede crear, activar/desactivar y eliminar cupones.
+
+### Recibo por email
+- Al confirmar una compra se intenta enviar el recibo al correo ingresado.
+- El envío usa una función serverless (`api/send-receipt.js`) con [Resend](https://resend.com/).
+- Si no hay clave configurada, el pedido se guarda igual y el recibo queda disponible en “Mis pedidos”.
 
 ### Catálogo
 - Búsqueda en tiempo real desde la barra de navegación.
@@ -120,9 +138,12 @@ La aplicación queda disponible en `http://localhost:5173`.
 3. En la pestaña **Reglas**, pegá el contenido del archivo [`firestore.rules`](./firestore.rules) y publicá.
 
 Las reglas permiten:
-- Lectura pública del catálogo.
+- Lectura pública del catálogo y de las reseñas.
 - Escritura de productos solo para usuarios con rol `admin`.
-- Cada usuario puede leer y crear su propio perfil, sin poder auto-asignarse el rol de administrador.
+- Cada usuario puede leer y crear su propio perfil, sin poder auto-asignarse el rol de administrador. El admin puede leer todos los perfiles para la pestaña **Clientes**.
+- Pedidos, favoritos y reseñas por usuario; el admin ve y gestiona todos.
+- El cliente solo puede cancelar su propio pedido mientras está pendiente.
+- Los cupones se leen con sesión iniciada y solo el admin los modifica.
 
 ### 4. Registrar la app web y obtener las credenciales
 
@@ -183,8 +204,16 @@ El rol se asigna desde Firestore, no desde el código:
 │   ├── favicon.svg           # Ícono del sitio
 │   ├── robots.txt            # Reglas de indexación (SEO)
 │   └── productos.json        # Catálogo de ejemplo para la carga inicial
+├── api/
+│   └── send-receipt.js       # Función serverless que envía el recibo por email
 ├── src/
 │   ├── components/
+│   │   ├── AdminCoupons/     # Alta y gestión de cupones
+│   │   ├── AdminCustomers/   # Listado de clientes con sus compras
+│   │   ├── AdminDashboard/   # Métricas y gráficos del panel
+│   │   ├── AdminOrders/      # Tabla y detalle de pedidos
+│   │   ├── AdminReviews/     # Moderación de reseñas
+│   │   ├── FavoriteButton/   # Corazón para guardar favoritos
 │   │   ├── Item/             # Tarjeta de producto
 │   │   ├── ItemCount/        # Selector de cantidad
 │   │   ├── ItemDetailContainer/
@@ -193,24 +222,31 @@ El rol se asigna desde Firestore, no desde el código:
 │   │   ├── Navbar/           # Navegación, buscador y carrito
 │   │   ├── ProductFormModal/ # Alta y edición de productos
 │   │   ├── ProtectedRoute/   # Rutas protegidas y por rol
+│   │   ├── RatingStars/      # Estrellas y promedio de reseñas
 │   │   ├── Seo/              # Título y meta description por página
 │   │   ├── SetupScreen/      # Guía si falta la configuración
 │   │   └── Spinner/          # Indicador de carga reutilizable
 │   ├── context/
 │   │   ├── AuthContext.jsx   # Sesión con Firebase Auth
 │   │   ├── CartContext.jsx   # Carrito
+│   │   ├── FavoritesContext.jsx # Favoritos del usuario
 │   │   ├── ThemeContext.jsx  # Tema claro/oscuro
 │   │   ├── auth.js           # createContext de autenticación
 │   │   ├── cart.js
+│   │   ├── favorites.js
 │   │   └── theme.js
-│   ├── pages/                # Home, Cart, Checkout, Login, Profile, Admin, Contacto, Equipo, NotFound
+│   ├── pages/                # Home, Cart, Checkout, Login, Profile, Favorites, Admin, Contacto, Equipo, NotFound
 │   ├── services/
 │   │   ├── firebase.js       # Inicialización de Firebase
 │   │   ├── products.js       # CRUD de productos en Firestore
+│   │   ├── orders.js         # Pedidos, stock y cancelaciones
+│   │   ├── favorites.js      # Favoritos por usuario
+│   │   ├── reviews.js        # Reseñas y promedios
+│   │   ├── coupons.js        # Cupones de descuento
 │   │   └── users.js          # Perfiles de usuario
 │   ├── styles/
 │   │   └── GlobalStyles.js   # Estilos globales y variables de tema (styled-components)
-│   └── utils/                # Errores de Firebase, compresión de imágenes
+│   └── utils/                # Errores de Firebase, compresión de imágenes, fechas y CSV
 ├── firestore.rules           # Reglas de seguridad
 └── .env.example              # Variables de entorno de ejemplo
 ```
@@ -251,7 +287,10 @@ El rol se asigna desde Firestore, no desde el código:
   "userName": "Nombre del usuario",
   "userEmail": "usuario@ejemplo.com",
   "items": [{ "id": "<producto>", "title": "...", "price": 35000, "quantity": 2 }],
-  "total": 70000,
+  "subtotal": 70000,
+  "descuento": 7000,
+  "cupon": "BIENVENIDO10",
+  "total": 63000,
   "datos": { "nombre": "...", "apellido": "...", "telefono": "...", "email": "..." },
   "estado": "pendiente",
   "stockDescontado": false,
@@ -282,6 +321,32 @@ El rol se asigna desde Firestore, no desde el código:
   "actualizadoEn": "<timestamp>"
 }
 ```
+
+### `cupones`
+
+```json
+{
+  "codigo": "BIENVENIDO10",
+  "tipo": "porcentaje",
+  "valor": 10,
+  "activo": true,
+  "creadoEn": "<timestamp>"
+}
+```
+
+> El ID del documento es el código en mayúsculas (por ejemplo `BIENVENIDO10`).
+
+## Recibo por email (opcional)
+
+Para que el recibo llegue de verdad al cliente:
+
+1. Creá una cuenta gratuita en [resend.com](https://resend.com/) y generá una **API Key**.
+2. En Vercel, entrá a **Settings → Environment Variables** y agregá:
+   - `RESEND_API_KEY`: tu clave de Resend.
+   - `RECEIPT_FROM` (opcional): remitente, por ejemplo `PC-Tienda <recibos@tudominio.com>`.
+3. Volvé a desplegar el proyecto.
+
+> Sin dominio verificado, Resend solo permite enviar al correo de la cuenta. Para enviar a cualquier cliente hay que verificar un dominio en Resend. Si no configurás nada, la tienda sigue funcionando y muestra el recibo en “Mis pedidos”.
 
 ## Despliegue
 
@@ -319,6 +384,8 @@ Pasos para publicar desde cero:
 | Aparece la pantalla de configuración | Faltan variables de entorno | Completar `.env.local` y reiniciar `npm run dev` |
 | `auth/invalid-api-key` | Credenciales incorrectas | Verificar los valores de `firebaseConfig` |
 | `permission-denied` al guardar productos | El usuario no tiene rol `admin` | Cambiar `rol` a `admin` en Firestore y volver a iniciar sesión |
+| `permission-denied` en Cupones, Clientes o al cancelar | Reglas de Firestore viejas | Volver a publicar `firestore.rules` en la consola de Firebase |
+| No llega el recibo por email | Falta la clave de Resend o el dominio no está verificado | Configurar `RESEND_API_KEY` en Vercel y verificar el dominio en Resend |
 | El catálogo está vacío | No se importaron los productos | Entrar a `/admin` e importar el catálogo inicial |
 | 404 al refrescar una ruta en producción | Falta el rewrite SPA | Usar `vercel.json` / redirect de Netlify |
 | Las imágenes subidas no se ven | Documento mayor a 1 MB | Las imágenes se comprimen automáticamente; usar archivos JPG/PNG chicos |
