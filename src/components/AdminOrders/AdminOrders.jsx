@@ -193,7 +193,7 @@ const AdminOrders = ({ orders, loading, error, savingId, onStatusChange, onRefre
                         </TableMeta>
                       </td>
                       <td>
-                        <strong style={{ color: 'var(--btn-primary)' }}>
+                        <strong style={{ color: 'var(--btn-primary-strong)' }}>
                           ${order.total.toLocaleString('es-AR')}
                         </strong>
                       </td>

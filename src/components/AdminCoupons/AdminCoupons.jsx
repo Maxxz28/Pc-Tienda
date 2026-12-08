@@ -191,7 +191,7 @@ const AdminCoupons = ({ coupons = [], loading, error, onRefresh }) => {
                 <tr key={coupon.id}>
                   <td><CouponCode>{coupon.codigo}</CouponCode></td>
                   <td>{coupon.tipo === 'monto' ? 'Monto fijo' : 'Porcentaje'}</td>
-                  <td><strong style={{ color: 'var(--btn-primary)' }}>{formatValue(coupon)}</strong></td>
+                  <td><strong style={{ color: 'var(--btn-primary-strong)' }}>{formatValue(coupon)}</strong></td>
                   <td>
                     <CouponStatus $active={coupon.activo}>
                       {coupon.activo ? 'Activo' : 'Inactivo'}

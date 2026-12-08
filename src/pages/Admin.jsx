@@ -643,16 +643,16 @@ const Admin = () => {
                   <BsPagination.Item
                     onClick={() => goToPage(Math.max(1, safePage - 1))}
                     disabled={safePage === 1}
-                    aria-label="Página anterior"
                   >
                     <FaChevronLeft size={12} />
+                    <span className="visually-hidden">Página anterior</span>
                   </BsPagination.Item>
                   <BsPagination.Item
                     onClick={() => goToPage(Math.min(totalPages, safePage + 1))}
                     disabled={safePage === totalPages}
-                    aria-label="Página siguiente"
                   >
                     <FaChevronRight size={12} />
+                    <span className="visually-hidden">Página siguiente</span>
                   </BsPagination.Item>
                 </BsPagination>
               </PaginationButtons>

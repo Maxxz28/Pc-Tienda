@@ -164,6 +164,10 @@ export const GlobalStyles = createGlobalStyle`
     --bs-btn-active-border-color: var(--btn-primary-fill);
   }
 
+  .btn-outline-secondary {
+    --bs-btn-color: var(--text-muted);
+  }
+
   .btn-link {
     --bs-btn-color: var(--btn-primary-strong);
     --bs-btn-hover-color: var(--btn-primary-hover);

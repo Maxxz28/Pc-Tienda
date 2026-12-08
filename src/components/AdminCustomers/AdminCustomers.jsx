@@ -133,7 +133,7 @@ const AdminCustomers = ({ customers = [], orders = [], loading, error, onRefresh
                     </td>
                     <td>{customer.stats.orders}</td>
                     <td>
-                      <strong style={{ color: 'var(--btn-primary)' }}>
+                      <strong style={{ color: 'var(--btn-primary-strong)' }}>
                         ${customer.stats.spent.toLocaleString('es-AR')}
                       </strong>
                     </td>
