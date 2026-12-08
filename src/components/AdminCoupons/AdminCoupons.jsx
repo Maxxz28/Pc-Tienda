@@ -9,6 +9,7 @@ import { formatFirebaseError } from '../../utils/firebaseErrors';
 import {
   TableContainer,
   AdminTable,
+  Actions,
   ActionButton,
 } from '../../pages/Admin.styles';
 import {
@@ -198,25 +199,26 @@ const AdminCoupons = ({ coupons = [], loading, error, onRefresh }) => {
                     </CouponStatus>
                   </td>
                   <td>
-                    <Button
-                      size="sm"
-                      variant={coupon.activo ? 'outline-secondary' : 'outline-success'}
-                      onClick={() => handleToggle(coupon)}
-                      disabled={savingId === coupon.id}
-                      className="me-2"
-                    >
-                      {coupon.activo ? 'Desactivar' : 'Activar'}
-                    </Button>
-                    <ActionButton
-                      type="button"
-                      $variant="delete"
-                      title="Eliminar cupón"
-                      aria-label={`Eliminar cupón ${coupon.codigo}`}
-                      onClick={() => handleDelete(coupon)}
-                      disabled={savingId === coupon.id}
-                    >
-                      <FaTrash size={15} />
-                    </ActionButton>
+                    <Actions>
+                      <Button
+                        size="sm"
+                        variant={coupon.activo ? 'outline-secondary' : 'outline-success'}
+                        onClick={() => handleToggle(coupon)}
+                        disabled={savingId === coupon.id}
+                      >
+                        {coupon.activo ? 'Desactivar' : 'Activar'}
+                      </Button>
+                      <ActionButton
+                        type="button"
+                        $variant="delete"
+                        title="Eliminar cupón"
+                        aria-label={`Eliminar cupón ${coupon.codigo}`}
+                        onClick={() => handleDelete(coupon)}
+                        disabled={savingId === coupon.id}
+                      >
+                        <FaTrash size={15} />
+                      </ActionButton>
+                    </Actions>
                   </td>
                 </tr>
               ))}
