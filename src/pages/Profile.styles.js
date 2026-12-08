@@ -11,6 +11,10 @@ export const ProfileCard = styled.div`
   border-radius: 8px;
   box-shadow: var(--card-shadow);
   margin-bottom: 2rem;
+
+  @media (max-width: 576px) {
+    padding: 1.25rem;
+  }
 `;
 
 export const ProfileHeader = styled.div`
@@ -38,6 +42,15 @@ export const ProfileActions = styled.div`
   display: flex;
   gap: 0.5rem;
   flex-wrap: wrap;
+
+  @media (max-width: 576px) {
+    width: 100%;
+
+    > a,
+    > button {
+      flex: 1 1 100%;
+    }
+  }
 `;
 
 export const OrdersList = styled.div`
@@ -50,6 +63,10 @@ export const OrderCard = styled.div`
   border: 1px solid var(--border-color);
   border-radius: 6px;
   padding: 1rem;
+
+  @media (max-width: 576px) {
+    padding: 0.85rem;
+  }
 `;
 
 export const OrderHeader = styled.div`
@@ -143,6 +160,12 @@ export const OrderItemRow = styled.div`
   font-size: 0.9rem;
   color: var(--text-color);
   gap: 1rem;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+
+  > span:last-child {
+    margin-left: auto;
+  }
 `;
 
 export const OrderTotal = styled.div`

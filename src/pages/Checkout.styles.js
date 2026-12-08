@@ -7,6 +7,7 @@ export const CheckoutContainer = styled.div`
 
   @media (max-width: 768px) {
     flex-direction: column-reverse;
+    gap: 1.25rem;
   }
 `;
 
@@ -25,6 +26,16 @@ export const CheckoutPanel = styled.section`
     margin-bottom: 1.5rem;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--border-color);
+  }
+
+  @media (max-width: 576px) {
+    padding: 1.25rem;
+
+    h2,
+    h3 {
+      font-size: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
   }
 `;
 
@@ -81,6 +92,7 @@ export const UserInfoBadge = styled.div`
   justify-content: space-between;
   align-items: center;
   gap: 1rem;
+  flex-wrap: wrap;
 `;
 
 export const CouponBox = styled.div`
@@ -97,6 +109,7 @@ export const CouponRow = styled.div`
 
   input {
     flex: 1;
+    min-width: 0;
   }
 `;
 

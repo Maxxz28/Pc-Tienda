@@ -5,6 +5,10 @@ export const LoginContainer = styled.div`
   justify-content: center;
   align-items: center;
   padding: 4rem 1rem;
+
+  @media (max-width: 576px) {
+    padding: 2rem 0.75rem;
+  }
 `;
 
 export const LoginForm = styled.form`
@@ -24,6 +28,15 @@ export const LoginForm = styled.form`
   .form-label {
     font-weight: 500;
     color: var(--text-color);
+  }
+
+  @media (max-width: 576px) {
+    padding: 1.75rem 1.25rem;
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
   }
 `;
 

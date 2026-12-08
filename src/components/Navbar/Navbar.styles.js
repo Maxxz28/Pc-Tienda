@@ -22,6 +22,10 @@ export const NavContainer = styled.div`
     flex-wrap: wrap;
     gap: 0.5rem;
   }
+
+  @media (max-width: 600px) {
+    padding: 0 0.75rem;
+  }
 `;
 
 export const Brand = styled.span`
@@ -47,6 +51,17 @@ export const NavList = styled.ul`
     flex: 1;
     justify-content: flex-end;
     margin-left: auto;
+    gap: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    order: 2;
+    flex: 1 0 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-left: 0;
+    gap: 0.5rem 1.1rem;
+    font-size: 0.9rem;
   }
 `;
 
@@ -74,7 +89,7 @@ export const NavActions = styled.div`
     width: 100%;
     justify-content: space-between;
     order: 3;
-    gap: 0;
+    gap: 0.5rem;
   }
 `;
 
@@ -103,6 +118,7 @@ export const SearchInput = styled.input`
 
   @media (max-width: 900px) {
     width: 100%;
+    min-width: 0;
   }
 `;
 
@@ -123,6 +139,7 @@ export const SearchButton = styled.button`
 export const IconsGroup = styled.div`
   display: flex;
   align-items: center;
+  flex-shrink: 0;
 `;
 
 export const IconButton = styled.button`
@@ -141,6 +158,11 @@ export const IconButton = styled.button`
   &:hover {
     background-color: rgba(255, 255, 255, 0.15);
   }
+
+  @media (max-width: 380px) {
+    width: 38px;
+    height: 38px;
+  }
 `;
 
 export const AuthLink = styled.span`
@@ -158,6 +180,11 @@ export const AuthLink = styled.span`
 
   &:hover {
     color: var(--navbar-text);
+  }
+
+  @media (max-width: 380px) {
+    min-width: 38px;
+    height: 38px;
   }
 `;
 
@@ -181,6 +208,11 @@ export const FavoriteLink = styled.span`
 
   &:hover {
     color: #fb7185;
+  }
+
+  @media (max-width: 380px) {
+    width: 38px;
+    height: 38px;
   }
 `;
 

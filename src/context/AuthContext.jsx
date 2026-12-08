@@ -83,7 +83,19 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      await signInWithEmailAndPassword(auth, email.trim(), password);
+      const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
+
+      // Cargamos el perfil antes de responder para que las rutas protegidas
+      // vean la sesión activa de inmediato, sin redirecciones intermedias.
+      let profile = null;
+      try {
+        profile = await getUserProfile(credential.user.uid);
+      } catch (error) {
+        console.error('No se pudo leer el perfil del usuario:', error);
+      }
+
+      setUser(buildUser(credential.user, profile));
+
       return { success: true };
     } catch (error) {
       return { success: false, error: formatFirebaseError(error) };

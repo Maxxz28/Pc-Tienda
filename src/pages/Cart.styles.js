@@ -5,6 +5,10 @@ export const CartContainer = styled.div`
   padding: 2rem;
   border-radius: 8px;
   box-shadow: var(--card-shadow);
+
+  @media (max-width: 576px) {
+    padding: 1.25rem;
+  }
 `;
 
 export const CartEmpty = styled.div`
@@ -40,6 +44,7 @@ export const CartItem = styled.div`
   @media (max-width: 768px) {
     flex-direction: column;
     text-align: center;
+    gap: 1rem;
   }
 `;
 
@@ -82,6 +87,7 @@ export const CartSummary = styled.div`
   @media (max-width: 768px) {
     flex-direction: column;
     gap: 1.5rem;
+    padding: 1.25rem;
   }
 `;
 
@@ -89,4 +95,13 @@ export const CartActions = styled.div`
   display: flex;
   gap: 1rem;
   flex-wrap: wrap;
+
+  @media (max-width: 576px) {
+    width: 100%;
+
+    > a,
+    > button {
+      flex: 1 1 100%;
+    }
+  }
 `;

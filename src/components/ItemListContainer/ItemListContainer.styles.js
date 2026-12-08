@@ -144,7 +144,7 @@ export const SortWrapper = styled.div`
     background-color: var(--bg-color);
     color: var(--text-color);
     border: 1px solid var(--border-color);
-    padding: 0.5rem 1rem;
+    padding: 0.5rem 2.25rem 0.5rem 1rem;
     border-radius: 4px;
     outline: none;
     cursor: pointer;

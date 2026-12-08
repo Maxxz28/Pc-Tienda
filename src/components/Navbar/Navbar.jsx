@@ -55,7 +55,7 @@ const Navbar = () => {
     debounceRef.current = setTimeout(() => {
       const term = value.trim();
 
-      if (term.length >= 2) {
+      if (term.length >= 1) {
         navigate(`/productos?search=${encodeURIComponent(term)}`, { replace: true });
       } else if (term.length === 0 && window.location.pathname === '/productos') {
         navigate('/productos', { replace: true });

@@ -11,6 +11,10 @@ export const ContactCard = styled.div`
   border-radius: 12px;
   box-shadow: var(--card-shadow);
 
+  @media (max-width: 576px) {
+    padding: 1.25rem;
+  }
+
   h2 {
     color: var(--text-color);
     margin-bottom: 1rem;

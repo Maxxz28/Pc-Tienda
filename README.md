@@ -41,7 +41,7 @@ Aplicación de comercio electrónico desarrollada con **React + Vite** para la v
 - Registro e inicio de sesión contra **Firebase Authentication**.
 - Validación de contraseña (mínimo 8 caracteres, una mayúscula y un número o símbolo).
 - Sesión persistente mediante `onAuthStateChanged`.
-- Rutas protegidas: `/checkout`, `/perfil` y `/admin`.
+- Rutas protegidas: `/favoritos`, `/checkout`, `/perfil` y `/admin`.
 - Panel de administración restringido al rol `admin`.
 
 ### Panel de administración

@@ -14,6 +14,11 @@ export const CartLink = styled.span`
   &:hover {
     opacity: 0.8;
   }
+
+  @media (max-width: 380px) {
+    width: 38px;
+    height: 38px;
+  }
 `;
 
 export const CartIndicator = styled.span`
