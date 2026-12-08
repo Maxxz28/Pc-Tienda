@@ -127,7 +127,13 @@ const Home = () => {
               <SlideContent>
                 <h1>{slide.title}</h1>
                 <p>{slide.subtitle}</p>
-                <Button as={Link} to={slide.link} variant="primary" size="lg">
+                <Button
+                  as={Link}
+                  to={slide.link}
+                  variant="primary"
+                  size="lg"
+                  tabIndex={index === currentSlide ? 0 : -1}
+                >
                   {slide.btnText}
                 </Button>
               </SlideContent>

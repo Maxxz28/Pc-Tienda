@@ -133,13 +133,24 @@ export const SliderDots = styled.div`
 `;
 
 export const Dot = styled.button`
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: ${({ $active }) => ($active ? 'var(--btn-primary)' : 'rgba(128, 128, 128, 0.4)')};
+  width: 24px;
+  height: 24px;
+  padding: 0;
   border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  transition: background-color 0.3s;
+
+  &::after {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: ${({ $active }) => ($active ? 'var(--btn-primary)' : 'rgba(128, 128, 128, 0.4)')};
+    transition: background-color 0.3s;
+  }
 `;
 
 export const SectionTitleRow = styled.div`
@@ -159,14 +170,14 @@ export const SectionTitleRow = styled.div`
 `;
 
 export const ViewAllLink = styled.span`
-  color: var(--btn-primary);
+  color: var(--btn-primary-strong);
   text-decoration: none;
   font-weight: bold;
   transition: opacity 0.2s;
 
   &:hover {
     opacity: 0.8;
-    color: var(--btn-primary);
+    color: var(--btn-primary-strong);
   }
 `;
 
