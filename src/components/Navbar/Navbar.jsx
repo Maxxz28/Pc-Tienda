@@ -31,9 +31,19 @@ const Navbar = () => {
   const { isAuthenticated, isAdmin, user } = useContext(AuthContext);
   const { count: favoritesCount } = useContext(FavoritesContext);
   const [searchTerm, setSearchTerm] = useState(getSearchFromUrl);
+  const [scrolled, setScrolled] = useState(false);
   const debounceRef = useRef(null);
   const navigate = useNavigate();
   const location = useLocation();
+
+  // Sombra suave cuando la página se desplaza y la navbar queda fija arriba.
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   // Sincroniza el buscador cuando el usuario usa atrás/adelante del navegador.
   useEffect(() => {
@@ -77,7 +87,7 @@ const Navbar = () => {
     to === '/' ? location.pathname === '/' : location.pathname.startsWith(to);
 
   return (
-    <NavRoot>
+    <NavRoot $scrolled={scrolled}>
       <NavContainer>
         <Brand as={Link} to="/" onClick={clearSearch}>
           PC-<BrandAccent>Tienda</BrandAccent>

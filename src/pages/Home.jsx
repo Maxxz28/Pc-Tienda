@@ -16,6 +16,7 @@ import Item from '../components/Item/Item';
 import Spinner from '../components/Spinner/Spinner';
 import Seo from '../components/Seo/Seo';
 import { getProducts } from '../services/products';
+import { pickFeaturedProducts } from '../utils/featured';
 import { formatFirebaseError } from '../utils/firebaseErrors';
 import Swal from 'sweetalert2';
 import {
@@ -24,6 +25,7 @@ import {
   SliderContentWrapper,
   Slide,
   SlideContent,
+  SlideTag,
   SlideImage,
   SliderBtn,
   SliderDots,
@@ -43,6 +45,7 @@ import {
 const slides = [
   {
     id: 1,
+    tag: 'Envío a todo el país',
     title: 'Equipa tu Setup',
     subtitle: 'Encuentra los mejores periféricos y componentes de hardware al mejor precio. Calidad garantizada.',
     image: '/img/perifericos/auriculares/1.webp',
@@ -51,6 +54,7 @@ const slides = [
   },
   {
     id: 2,
+    tag: 'Hasta 12 cuotas sin interés',
     title: 'Mes Gamer: 20% OFF',
     subtitle: 'Aprovecha descuentos exclusivos en toda la línea de monitores de alta tasa de refresco.',
     image: '/img/monitor/1.jpg',
@@ -59,6 +63,7 @@ const slides = [
   },
   {
     id: 3,
+    tag: 'Asesoramiento personalizado',
     title: 'Potencia Extrema',
     subtitle: 'Actualiza tu PC con los últimos SSD NVMe y memorias RAM de alto rendimiento.',
     image: '/img/componentes/disco/1.jpg',
@@ -84,7 +89,7 @@ const Home = () => {
     const fetchFeatured = async () => {
       try {
         const data = await getProducts();
-        if (!cancelled) setFeaturedProducts(data.slice(0, 4));
+        if (!cancelled) setFeaturedProducts(pickFeaturedProducts(data, 4));
       } catch (error) {
         if (!cancelled) setFeaturedError(formatFirebaseError(error));
       } finally {
@@ -125,6 +130,7 @@ const Home = () => {
           {slides.map((slide, index) => (
             <Slide key={slide.id} $active={index === currentSlide} aria-hidden={index !== currentSlide}>
               <SlideContent>
+                <SlideTag>{slide.tag}</SlideTag>
                 <h1>{slide.title}</h1>
                 <p>{slide.subtitle}</p>
                 <Button

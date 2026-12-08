@@ -7,7 +7,9 @@ export const NavRoot = styled.nav`
   position: sticky;
   top: 0;
   z-index: 1000;
-  transition: background-color 0.3s, border-color 0.3s;
+  transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+  box-shadow: ${({ $scrolled }) =>
+    $scrolled ? '0 8px 24px rgba(0, 0, 0, 0.28)' : '0 0 0 rgba(0, 0, 0, 0)'};
 `;
 
 export const NavContainer = styled.div`

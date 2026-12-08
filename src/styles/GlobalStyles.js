@@ -34,7 +34,8 @@ export const GlobalStyles = createGlobalStyle`
     --bs-link-hover-color: var(--btn-primary-hover);
     --bs-primary: #dc2626;
     --bs-primary-rgb: 220, 38, 38;
-    --bs-body-font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --bs-body-font-family: 'Manrope Variable', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --font-heading: 'Manrope Variable', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     --bs-border-radius: 0.5rem;
   }
 
@@ -71,7 +72,7 @@ export const GlobalStyles = createGlobalStyle`
   body {
     margin: 0;
     min-height: 100vh;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Manrope Variable', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: var(--bg-color);
     color: var(--text-color);
     transition: background-color 0.3s, color 0.3s;
@@ -83,6 +84,9 @@ export const GlobalStyles = createGlobalStyle`
   }
 
   h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.015em;
     color: var(--text-color);
   }
 

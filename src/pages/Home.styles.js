@@ -8,26 +8,39 @@ export const HomeContainer = styled.div`
 
 export const SliderSection = styled.section`
   position: relative;
-  background-color: var(--card-bg);
-  border-radius: 12px;
+  background: linear-gradient(120deg, var(--card-bg) 0%, var(--card-bg) 48%, rgba(220, 38, 38, 0.14) 100%);
+  border: 1px solid var(--border-color);
+  border-radius: 18px;
   box-shadow: var(--card-shadow);
   overflow: hidden;
-  min-height: 400px;
+  min-height: 440px;
   display: flex;
   align-items: center;
 
+  &::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    right: -10%;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(220, 38, 38, 0.16) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
   @media (max-width: 900px) {
-    min-height: 500px;
+    min-height: 560px;
   }
 `;
 
 export const SliderContentWrapper = styled.div`
   position: relative;
   width: 100%;
-  height: 400px;
+  height: 440px;
 
   @media (max-width: 900px) {
-    height: 500px;
+    height: 560px;
   }
 `;
 
@@ -37,47 +50,68 @@ export const Slide = styled.div`
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 4rem 6rem;
-  gap: 2rem;
+  padding: 3.5rem 5rem;
+  gap: 2.5rem;
   opacity: ${({ $active }) => ($active ? '1' : '0')};
   transition: opacity 0.5s ease-in-out;
   pointer-events: ${({ $active }) => ($active ? 'auto' : 'none')};
 
   @media (max-width: 900px) {
     flex-direction: column;
+    justify-content: center;
     text-align: center;
-    padding: 3rem 1rem;
+    padding: 3rem 1.25rem 4.5rem;
+    gap: 1.75rem;
   }
 `;
 
 export const SlideContent = styled.div`
   flex: 1;
+  max-width: 560px;
 
   h1 {
-    font-size: 3.5rem;
+    font-size: clamp(2.4rem, 4.4vw, 3.6rem);
     margin-bottom: 1rem;
     color: var(--text-color);
-    line-height: 1.2;
+    line-height: 1.15;
   }
 
   p {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     color: var(--text-color);
     opacity: 0.8;
     margin-bottom: 2rem;
     line-height: 1.6;
-    max-width: 500px;
+    max-width: 480px;
   }
 
   @media (max-width: 900px) {
+    max-width: 100%;
+
     h1 {
-      font-size: 2.5rem;
+      font-size: 2.4rem;
     }
 
     p {
-      margin: 0 auto 1.5rem auto;
+      margin: 0 auto 1.75rem auto;
     }
   }
+`;
+
+export const SlideTag = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+  background-color: rgba(220, 38, 38, 0.1);
+  border: 1px solid rgba(220, 38, 38, 0.25);
+  color: var(--btn-primary-strong);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 `;
 
 export const SlideImage = styled.div`
@@ -86,12 +120,22 @@ export const SlideImage = styled.div`
   justify-content: center;
   align-items: center;
   height: 100%;
+  position: relative;
 
   img {
     max-width: 100%;
-    max-height: 300px;
+    max-height: 340px;
     object-fit: contain;
-    border-radius: 8px;
+    border-radius: 12px;
+    filter: drop-shadow(0 18px 28px rgba(28, 25, 23, 0.22));
+  }
+
+  @media (max-width: 900px) {
+    height: auto;
+
+    img {
+      max-height: 200px;
+    }
   }
 `;
 
@@ -99,22 +143,25 @@ export const SliderBtn = styled.button`
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: var(--card-bg);
   color: var(--btn-primary);
-  border: none;
-  width: 48px;
-  height: 48px;
+  border: 1px solid var(--border-color);
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
   cursor: pointer;
   z-index: 10;
-  transition: background-color 0.2s;
-  ${({ $side }) => ($side === 'left' ? 'left: 1rem;' : 'right: 1rem;')}
+  box-shadow: 0 4px 14px rgba(28, 25, 23, 0.12);
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
+  ${({ $side }) => ($side === 'left' ? 'left: 1.25rem;' : 'right: 1.25rem;')}
 
   &:hover {
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: var(--btn-primary);
+    color: #fff;
+    transform: translateY(-50%) scale(1.05);
   }
 
   @media (max-width: 900px) {
@@ -160,19 +207,27 @@ export const SectionTitleRow = styled.div`
   gap: 1rem;
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.75rem;
 
   h2 {
-    font-size: 2rem;
+    font-size: clamp(1.6rem, 3vw, 2rem);
     color: var(--text-color);
     margin: 0;
+  }
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
   }
 `;
 
 export const ViewAllLink = styled.span`
   color: var(--btn-primary-strong);
   text-decoration: none;
-  font-weight: bold;
+  font-weight: 700;
+  font-size: 0.95rem;
+  white-space: nowrap;
   transition: opacity 0.2s;
 
   &:hover {
