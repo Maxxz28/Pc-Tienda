@@ -158,7 +158,7 @@ const ItemListContainer = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  let title = 'Destacados';
+  let title = 'Todos los productos';
   if (subCategory) {
     const cat = categories.find((c) => c.id === categoryId);
     const sub = cat?.sub?.find((s) => s.id === subCategory);
