@@ -32,7 +32,7 @@ Tienda de componentes de PC, periféricos y monitores hecha con React y Vite. El
 
 ## Requisitos
 
-- Node.js 18 o superior
+- Node.js 20.19 o superior
 - npm
 - Una cuenta de Firebase
 

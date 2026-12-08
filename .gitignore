@@ -1,4 +1,4 @@
-# Logs
+﻿# Logs
 logs
 *.log
 npm-debug.log*
@@ -30,5 +30,3 @@ CONTINUAR.md
 *.sln
 *.sw?
 
-.vercel
-.env*
