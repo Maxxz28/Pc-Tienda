@@ -16,6 +16,9 @@ dist-ssr
 !.env.example
 .vercel
 
+# Notas locales de desarrollo
+CONTINUAR.md
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
