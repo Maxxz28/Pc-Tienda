@@ -50,6 +50,41 @@ export const LoginError = styled.p`
   font-weight: 500;
 `;
 
+export const LoginNotice = styled.p`
+  background-color: rgba(21, 128, 61, 0.1);
+  color: #166534;
+  padding: 0.8rem;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 500;
+
+  [data-theme='dark'] & {
+    color: var(--success-color);
+  }
+`;
+
+export const ForgotPassword = styled.button`
+  display: block;
+  margin: 0 0 1.25rem auto;
+  padding: 0;
+  background: none;
+  border: none;
+  color: var(--btn-primary-strong);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+`;
+
 export const ToggleMode = styled.p`
   text-align: center;
   margin-top: 1.5rem;
@@ -60,7 +95,7 @@ export const ToggleMode = styled.p`
   button {
     background: none;
     border: none;
-    color: var(--btn-primary);
+    color: var(--btn-primary-strong);
     font-weight: bold;
     cursor: pointer;
     margin-left: 0.5rem;

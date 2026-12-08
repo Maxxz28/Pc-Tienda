@@ -3,6 +3,7 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  sendPasswordResetEmail,
   signOut,
   updateProfile,
 } from 'firebase/auth';
@@ -101,6 +102,20 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
+  const resetPassword = async (email) => {
+    try {
+      await sendPasswordResetEmail(auth, email.trim());
+      return { success: true };
+    } catch (error) {
+      // No revelamos si el correo existe o no: la respuesta es la misma
+      // para evitar que se puedan enumerar cuentas desde el formulario.
+      if (error.code === 'auth/user-not-found') {
+        return { success: true };
+      }
+      return { success: false, error: formatFirebaseError(error) };
+    }
+  };
+
   const logout = async () => {
     try {
       await signOut(auth);
@@ -118,6 +133,7 @@ export const AuthProvider = ({ children }) => {
         isAdmin: user?.role === 'admin',
         login,
         register,
+        resetPassword,
         logout,
       }}
     >

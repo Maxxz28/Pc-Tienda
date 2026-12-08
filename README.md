@@ -22,7 +22,7 @@ Tienda de componentes de PC, periféricos y monitores hecha con React y Vite. El
 
 - Catálogo con búsqueda en vivo, filtros por categoría y subcategoría, orden por precio o puntuación y paginación.
 - Carrito con control de stock, persistencia en `localStorage` y checkout que genera la orden en Firestore.
-- Registro e inicio de sesión con Firebase. El perfil, el checkout, los favoritos y el panel admin requieren sesión.
+- Registro e inicio de sesión con Firebase, con recuperación de contraseña por correo. El perfil, el checkout, los favoritos y el panel admin requieren sesión.
 - Historial de pedidos con seguimiento de estados y cancelación mientras el pedido siga pendiente.
 - Favoritos y reseñas con estrellas para cada usuario.
 - Cupones de descuento por porcentaje o monto fijo.

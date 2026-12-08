@@ -24,6 +24,8 @@ let db = null;
 if (firebaseConfigured) {
   app = initializeApp(firebaseConfig);
   auth = getAuth(app);
+  // Los correos de restablecimiento se envían en español.
+  auth.languageCode = 'es';
   db = getFirestore(app);
 }
 
