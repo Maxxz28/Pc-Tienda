@@ -28,7 +28,7 @@ export const CouponForm = styled.form`
   flex-wrap: wrap;
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 0.9rem;
   margin-bottom: 1.25rem;
 
@@ -44,7 +44,7 @@ export const CouponForm = styled.form`
 
 export const CouponsError = styled.div`
   padding: 1.25rem;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid rgba(239, 68, 68, 0.35);
   background-color: rgba(239, 68, 68, 0.08);
   color: var(--btn-danger);
@@ -59,7 +59,7 @@ export const CouponsEmpty = styled.div`
   padding: 2.5rem 1rem;
   color: var(--text-muted);
   border: 1px dashed var(--border-color);
-  border-radius: 8px;
+  border-radius: 12px;
 
   h4 {
     color: var(--text-color);
@@ -73,16 +73,20 @@ export const CouponsEmpty = styled.div`
 
 export const CouponCode = styled.strong`
   color: var(--text-color);
-  font-family: 'Courier New', monospace;
+  font-family: Consolas, 'Courier New', monospace;
   letter-spacing: 0.04em;
 `;
 
 export const CouponStatus = styled.span`
   display: inline-block;
   padding: 0.15rem 0.6rem;
-  border-radius: 20px;
+  border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
   background-color: ${({ $active }) => ($active ? 'rgba(34, 197, 94, 0.15)' : 'rgba(239, 68, 68, 0.15)')};
-  color: ${({ $active }) => ($active ? 'var(--success-color)' : 'var(--btn-danger)')};
+  color: ${({ $active }) => ($active ? '#166534' : '#b91c1c')};
+
+  [data-theme='dark'] & {
+    color: ${({ $active }) => ($active ? 'var(--success-color)' : '#fca5a5')};
+  }
 `;

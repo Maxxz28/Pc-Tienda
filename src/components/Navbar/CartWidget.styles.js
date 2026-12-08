@@ -25,7 +25,7 @@ export const CartIndicator = styled.span`
   position: absolute;
   top: -2px;
   right: -2px;
-  background-color: var(--btn-primary);
+  background-color: var(--btn-primary-fill);
   color: white;
   border-radius: 50%;
   padding: 2px 6px;

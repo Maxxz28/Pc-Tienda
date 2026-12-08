@@ -2,7 +2,7 @@ import styled from 'styled-components';
 import { Table } from 'react-bootstrap';
 
 export const AdminContainer = styled.div`
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 2rem;
   background-color: var(--card-bg);
@@ -56,17 +56,17 @@ export const AdminStats = styled.div`
 export const AdminStat = styled.div`
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
-  border-radius: 8px;
-  padding: 0.9rem 1rem;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
 `;
 
 export const StatValue = styled.span`
-  font-size: 1.5rem;
-  font-weight: bold;
-  color: var(--btn-primary);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: var(--btn-primary-strong);
   line-height: 1.1;
 `;
 
@@ -89,7 +89,7 @@ export const SearchWrapper = styled.div`
   gap: 0.5rem;
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: 10px;
   padding: 0.5rem 1rem;
   width: 100%;
   max-width: 340px;
@@ -116,7 +116,7 @@ export const AdminError = styled.div`
   padding: 1.25rem;
   border: 1px solid rgba(239, 68, 68, 0.35);
   background-color: rgba(239, 68, 68, 0.08);
-  border-radius: 8px;
+  border-radius: 10px;
   color: var(--btn-danger);
 
   p {
@@ -135,7 +135,7 @@ export const AdminEmpty = styled.div`
   text-align: center;
   padding: 3rem 1.5rem;
   border: 1px dashed var(--border-color);
-  border-radius: 10px;
+  border-radius: 12px;
   color: var(--text-muted);
 
   h3 {
@@ -158,13 +158,13 @@ export const TableContainer = styled.div`
 
 export const AdminTable = styled(Table)`
   background-color: var(--bg-color);
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
   margin-bottom: 0;
 
   th,
   td {
-    padding: 1rem;
+    padding: 0.9rem 1rem;
     vertical-align: middle;
     color: var(--text-color);
     border-color: var(--border-color);
@@ -172,7 +172,8 @@ export const AdminTable = styled(Table)`
 
   thead th {
     background-color: var(--card-bg);
-    font-weight: bold;
+    font-weight: 700;
+    font-size: 0.85rem;
   }
 `;
 
@@ -180,7 +181,8 @@ export const TableImg = styled.img`
   width: 50px;
   height: 50px;
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: 8px;
+  padding: 0.2rem;
   background-color: #fff;
 `;
 
@@ -191,13 +193,37 @@ export const TableMeta = styled.span`
 
 export const StockBadge = styled.span`
   padding: 0.2rem 0.6rem;
-  border-radius: 20px;
+  border-radius: 999px;
   background-color: rgba(34, 197, 94, 0.15);
-  color: var(--success-color);
-  font-weight: bold;
-  font-size: 0.9rem;
-  ${({ $out }) => $out && 'background-color: rgba(239, 68, 68, 0.15); color: var(--btn-primary);'}
-  ${({ $low }) => $low && 'background-color: rgba(245, 158, 11, 0.18); color: #b45309;'}
+  color: #166534;
+  font-weight: 600;
+  font-size: 0.8rem;
+
+  [data-theme='dark'] & {
+    color: var(--success-color);
+  }
+
+  ${({ $out }) =>
+    $out &&
+    `
+    background-color: rgba(239, 68, 68, 0.15);
+    color: #b91c1c;
+
+    [data-theme='dark'] & {
+      color: var(--btn-danger);
+    }
+  `}
+
+  ${({ $low }) =>
+    $low &&
+    `
+    background-color: rgba(245, 158, 11, 0.18);
+    color: #7c2d12;
+
+    [data-theme='dark'] & {
+      color: #fbbf24;
+    }
+  `}
 `;
 
 export const Actions = styled.div`
@@ -210,16 +236,16 @@ export const ActionButton = styled.button`
   border: none;
   cursor: pointer;
   padding: 0.5rem;
-  border-radius: 4px;
+  border-radius: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
   transition: background-color 0.2s, color 0.2s;
-  color: ${({ $variant }) => ($variant === 'delete' ? '#f87171' : '#60a5fa')};
+  color: ${({ $variant }) => ($variant === 'delete' ? '#dc2626' : '#2563eb')};
 
   &:hover:not(:disabled) {
     background-color: ${({ $variant }) =>
-      $variant === 'delete' ? 'rgba(248, 113, 113, 0.1)' : 'rgba(96, 165, 250, 0.1)'};
+      $variant === 'delete' ? 'rgba(220, 38, 38, 0.1)' : 'rgba(37, 99, 235, 0.1)'};
   }
 
   &:disabled {
@@ -261,7 +287,7 @@ export const TabButton = styled.button`
   border-bottom: 2px solid ${({ $active }) => ($active ? 'var(--btn-primary)' : 'transparent')};
   margin-bottom: -1px;
   padding: 0.65rem 0.9rem;
-  color: ${({ $active }) => ($active ? 'var(--btn-primary)' : 'var(--text-muted)')};
+  color: ${({ $active }) => ($active ? 'var(--btn-primary-strong)' : 'var(--text-muted)')};
   font-weight: 600;
   cursor: pointer;
   transition: color 0.2s, border-color 0.2s;
@@ -273,7 +299,7 @@ export const TabButton = styled.button`
   span {
     background-color: var(--bg-color);
     border: 1px solid var(--border-color);
-    border-radius: 12px;
+    border-radius: 999px;
     padding: 0 0.45rem;
     font-size: 0.75rem;
     line-height: 1.4;

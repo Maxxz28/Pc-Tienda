@@ -21,7 +21,7 @@ export const FileUploadBtn = styled.label`
   gap: 0.4rem;
   padding: 0.5rem 0.9rem;
   border: 1px dashed var(--border-color);
-  border-radius: 6px;
+  border-radius: 8px;
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 600;
@@ -54,7 +54,7 @@ export const ImagePreview = styled.div`
   margin-top: 0.75rem;
   min-height: 90px;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 10px;
   background-color: #fff;
   display: flex;
   align-items: center;

@@ -81,7 +81,7 @@ export const Avatar = styled.span`
   width: 88px;
   height: 88px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--btn-primary), var(--btn-primary-hover));
+  background: linear-gradient(135deg, var(--btn-primary-fill), var(--btn-primary-fill-hover));
   color: #fff;
 `;
 

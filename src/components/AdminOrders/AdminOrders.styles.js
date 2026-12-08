@@ -34,7 +34,7 @@ export const OrdersToolbar = styled.div`
     gap: 0.5rem;
     background-color: var(--bg-color);
     border: 1px solid var(--border-color);
-    border-radius: 6px;
+    border-radius: 10px;
     padding: 0.45rem 0.9rem;
     flex: 1;
     min-width: 220px;
@@ -54,7 +54,7 @@ export const OrdersToolbar = styled.div`
 
 export const OrdersError = styled.div`
   padding: 1.25rem;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid rgba(239, 68, 68, 0.35);
   background-color: rgba(239, 68, 68, 0.08);
   color: var(--btn-danger);
@@ -69,7 +69,7 @@ export const OrdersEmpty = styled.div`
   padding: 2.5rem 1rem;
   color: var(--text-muted);
   border: 1px dashed var(--border-color);
-  border-radius: 8px;
+  border-radius: 12px;
 
   h4 {
     color: var(--text-color);
@@ -84,7 +84,7 @@ export const OrdersEmpty = styled.div`
 export const StatusBadge = styled.span`
   display: inline-block;
   padding: 0.15rem 0.6rem;
-  border-radius: 20px;
+  border-radius: 999px;
   font-size: 0.78rem;
   font-weight: 600;
   background-color: ${({ $status }) => {
@@ -94,11 +94,20 @@ export const StatusBadge = styled.span`
     return 'rgba(245, 158, 11, 0.18)';
   }};
   color: ${({ $status }) => {
-    if ($status === 'entregado') return 'var(--success-color)';
-    if ($status === 'enviado') return '#3b82f6';
-    if ($status === 'cancelado') return 'var(--btn-danger)';
-    return '#b45309';
+    if ($status === 'entregado') return '#166534';
+    if ($status === 'enviado') return '#1d4ed8';
+    if ($status === 'cancelado') return '#b91c1c';
+    return '#7c2d12';
   }};
+
+  [data-theme='dark'] & {
+    color: ${({ $status }) => {
+      if ($status === 'entregado') return 'var(--success-color)';
+      if ($status === 'enviado') return '#93c5fd';
+      if ($status === 'cancelado') return '#fca5a5';
+      return '#fbbf24';
+    }};
+  }
 `;
 
 export const OrderModalMeta = styled.div`

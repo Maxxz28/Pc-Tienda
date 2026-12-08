@@ -590,7 +590,7 @@ const Admin = () => {
                         {product.category}{product.subcategory ? ` / ${product.subcategory}` : ''}
                       </TableMeta>
                     </td>
-                    <td><strong style={{ color: 'var(--btn-primary)' }}>${product.price.toLocaleString('es-AR')}</strong></td>
+                    <td><strong style={{ color: 'var(--price-color)' }}>${product.price.toLocaleString('es-AR')}</strong></td>
                     <td>
                       <StockBadge
                         $out={product.stock === 0}

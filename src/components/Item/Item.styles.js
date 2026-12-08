@@ -132,7 +132,7 @@ export const ItemButton = styled.button`
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  background-color: ${({ $variant }) => ($variant === 'ghost' ? 'transparent' : 'var(--btn-primary)')};
+  background-color: ${({ $variant }) => ($variant === 'ghost' ? 'transparent' : 'var(--btn-primary-fill)')};
   color: ${({ $variant }) => ($variant === 'ghost' ? 'var(--btn-primary-strong)' : '#fff')};
   text-align: center;
   padding: 0.55rem 0.5rem;
@@ -140,15 +140,16 @@ export const ItemButton = styled.button`
   text-decoration: none;
   font-weight: 600;
   font-size: 0.86rem;
-  border: 1px solid var(--btn-primary);
+  border: 1px solid
+    ${({ $variant }) => ($variant === 'ghost' ? 'var(--btn-primary)' : 'var(--btn-primary-fill)')};
   cursor: pointer;
   transition: all 0.2s;
 
   &:hover {
     background-color: ${({ $variant }) =>
-      $variant === 'ghost' ? 'var(--btn-primary)' : 'var(--btn-primary-hover)'};
+      $variant === 'ghost' ? 'var(--btn-primary-fill)' : 'var(--btn-primary-fill-hover)'};
     border-color: ${({ $variant }) =>
-      $variant === 'ghost' ? 'var(--btn-primary)' : 'var(--btn-primary-hover)'};
+      $variant === 'ghost' ? 'var(--btn-primary-fill)' : 'var(--btn-primary-fill-hover)'};
     color: #fff;
   }
 `;

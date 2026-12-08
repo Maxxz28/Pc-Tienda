@@ -27,7 +27,7 @@ export const CustomersToolbar = styled.div`
   gap: 0.5rem;
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: 10px;
   padding: 0.45rem 0.9rem;
   margin-bottom: 1rem;
   max-width: 380px;
@@ -45,7 +45,7 @@ export const CustomersToolbar = styled.div`
 
 export const CustomersError = styled.div`
   padding: 1.25rem;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid rgba(239, 68, 68, 0.35);
   background-color: rgba(239, 68, 68, 0.08);
   color: var(--btn-danger);
@@ -60,7 +60,7 @@ export const CustomersEmpty = styled.div`
   padding: 2.5rem 1rem;
   color: var(--text-muted);
   border: 1px dashed var(--border-color);
-  border-radius: 8px;
+  border-radius: 12px;
 
   h4 {
     color: var(--text-color);
@@ -75,11 +75,15 @@ export const CustomersEmpty = styled.div`
 export const RoleBadge = styled.span`
   display: inline-block;
   padding: 0.15rem 0.6rem;
-  border-radius: 20px;
+  border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
-  background-color: ${({ $admin }) => ($admin ? 'rgba(59, 130, 246, 0.15)' : 'rgba(148, 163, 184, 0.2)')};
-  color: ${({ $admin }) => ($admin ? '#3b82f6' : 'var(--text-muted)')};
+  background-color: ${({ $admin }) => ($admin ? 'rgba(37, 99, 235, 0.14)' : 'rgba(148, 163, 184, 0.2)')};
+  color: ${({ $admin }) => ($admin ? '#1d4ed8' : 'var(--text-muted)')};
+
+  [data-theme='dark'] & {
+    color: ${({ $admin }) => ($admin ? '#93c5fd' : 'var(--text-muted)')};
+  }
 `;
 
 export const CustomerName = styled.strong`

@@ -18,8 +18,8 @@ export const KpiGrid = styled.div`
 export const Kpi = styled.div`
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
-  padding: 1rem;
+  border-radius: 12px;
+  padding: 1.1rem;
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
@@ -32,8 +32,8 @@ export const KpiIcon = styled.span`
 `;
 
 export const KpiValue = styled.span`
-  font-size: 1.5rem;
-  font-weight: bold;
+  font-size: 1.6rem;
+  font-weight: 700;
   color: var(--text-color);
   line-height: 1.1;
 `;
@@ -56,8 +56,8 @@ export const DashboardGrid = styled.div`
 export const Panel = styled.section`
   background-color: var(--bg-color);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
-  padding: 1.25rem;
+  border-radius: 12px;
+  padding: 1.35rem;
 `;
 
 export const PanelHeader = styled.div`
@@ -110,7 +110,7 @@ export const Bar = styled.div`
   max-width: 42px;
   min-height: 4px;
   height: ${({ $height }) => `${Math.max($height, 2)}%`};
-  background: linear-gradient(180deg, var(--btn-primary), rgba(59, 130, 246, 0.45));
+  background: linear-gradient(180deg, var(--btn-primary), rgba(220, 38, 38, 0.35));
   border-radius: 6px 6px 0 0;
   transition: height 0.4s ease;
 `;
@@ -173,7 +173,7 @@ export const RankTrack = styled.div`
 export const RankBar = styled.div`
   height: 100%;
   width: ${({ $width }) => `${Math.max($width, 2)}%`};
-  background: linear-gradient(90deg, var(--btn-primary), rgba(34, 197, 94, 0.8));
+  background: linear-gradient(90deg, var(--btn-primary), var(--accent-color));
   border-radius: 20px;
   transition: width 0.4s ease;
 `;
@@ -190,7 +190,7 @@ export const PanelAction = styled.button`
   background: none;
   border: none;
   padding: 0;
-  color: var(--btn-primary);
+  color: var(--btn-primary-strong);
   font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
@@ -221,7 +221,7 @@ export const LowStockRow = styled.div`
   gap: 0.75rem;
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 10px;
   background-color: var(--card-bg);
   min-width: 0;
 `;
@@ -249,11 +249,15 @@ export const LowStockMeta = styled.span`
 export const StockPill = styled.span`
   flex-shrink: 0;
   padding: 0.15rem 0.55rem;
-  border-radius: 20px;
+  border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
   background-color: ${({ $out }) => (
     $out ? 'rgba(239, 68, 68, 0.15)' : 'rgba(245, 158, 11, 0.18)'
   )};
-  color: ${({ $out }) => ($out ? 'var(--btn-danger)' : '#b45309')};
+  color: ${({ $out }) => ($out ? '#b91c1c' : '#7c2d12')};
+
+  [data-theme='dark'] & {
+    color: ${({ $out }) => ($out ? 'var(--btn-danger)' : '#fbbf24')};
+  }
 `;

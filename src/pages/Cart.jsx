@@ -2,11 +2,12 @@ import { useContext } from 'react';
 import { CartContext } from '../context/cart';
 import { Link } from 'react-router-dom';
 import { Button } from 'react-bootstrap';
-import { FaTrashAlt } from 'react-icons/fa';
+import { FaShoppingCart, FaTrashAlt } from 'react-icons/fa';
 import Seo from '../components/Seo/Seo';
 import {
   CartContainer,
   CartEmpty,
+  CartIcon,
   CartItems,
   CartItem,
   ItemDetails,
@@ -15,6 +16,8 @@ import {
   CartActions,
 } from './Cart.styles';
 
+const formatPrice = (value) => `$${value.toLocaleString('es-AR')}`;
+
 const Cart = () => {
   const { cart, removeFromCart, clearCart, totalPrice } = useContext(CartContext);
 
@@ -22,8 +25,14 @@ const Cart = () => {
     return (
       <CartEmpty>
         <Seo title="Carrito" />
+        <CartIcon>
+          <FaShoppingCart size={44} />
+        </CartIcon>
         <h2>Tu carrito está vacío</h2>
-        <Button as={Link} to="/productos" variant="primary">Ver productos</Button>
+        <p>Todavía no agregaste productos. Mirá el catálogo y armá tu setup.</p>
+        <Button as={Link} to="/productos" variant="primary" size="lg">
+          Ver productos
+        </Button>
       </CartEmpty>
     );
   }
@@ -38,9 +47,9 @@ const Cart = () => {
             <img src={item.image} alt={item.title} />
             <ItemDetails>
               <h3>{item.title}</h3>
-              <p>Precio unitario: ${item.price}</p>
+              <p>Precio unitario: {formatPrice(item.price)}</p>
               <p>Cantidad: {item.quantity}</p>
-              <ItemSubtotal>Subtotal: ${item.price * item.quantity}</ItemSubtotal>
+              <ItemSubtotal>Subtotal: {formatPrice(item.price * item.quantity)}</ItemSubtotal>
             </ItemDetails>
             <Button variant="outline-danger" size="sm" onClick={() => removeFromCart(item.id)}>
               <FaTrashAlt className="me-2" /> Eliminar
@@ -49,10 +58,10 @@ const Cart = () => {
         ))}
       </CartItems>
       <CartSummary>
-        <h3>Total a pagar: ${totalPrice()}</h3>
+        <h3>Total a pagar: {formatPrice(totalPrice())}</h3>
         <CartActions>
-          <Button variant="danger" onClick={clearCart}>Vaciar Carrito</Button>
-          <Button as={Link} to="/checkout" variant="success">Proceder al pago</Button>
+          <Button variant="outline-danger" onClick={clearCart}>Vaciar carrito</Button>
+          <Button as={Link} to="/checkout" variant="primary">Proceder al pago</Button>
         </CartActions>
       </CartSummary>
     </CartContainer>

@@ -17,6 +17,8 @@ export const GlobalStyles = createGlobalStyle`
     --btn-primary: #DC2626;
     --btn-primary-hover: #B91C1C;
     --btn-primary-strong: #B91C1C;
+    --btn-primary-fill: #DC2626;
+    --btn-primary-fill-hover: #B91C1C;
     --accent-color: #F59E0B;
     --btn-danger: #EF4444;
     --card-shadow: 0 1px 2px rgba(60, 20, 20, 0.1), 0 6px 18px rgba(60, 20, 20, 0.08);
@@ -117,14 +119,14 @@ export const GlobalStyles = createGlobalStyle`
 
   /* ---- Adaptación de React-Bootstrap al tema ---- */
   .btn-primary {
-    --bs-btn-bg: var(--btn-primary);
-    --bs-btn-border-color: var(--btn-primary);
-    --bs-btn-hover-bg: var(--btn-primary-hover);
-    --bs-btn-hover-border-color: var(--btn-primary-hover);
-    --bs-btn-active-bg: var(--btn-primary-hover);
-    --bs-btn-active-border-color: var(--btn-primary-hover);
-    --bs-btn-disabled-bg: var(--btn-primary);
-    --bs-btn-disabled-border-color: var(--btn-primary);
+    --bs-btn-bg: var(--btn-primary-fill);
+    --bs-btn-border-color: var(--btn-primary-fill);
+    --bs-btn-hover-bg: var(--btn-primary-fill-hover);
+    --bs-btn-hover-border-color: var(--btn-primary-fill-hover);
+    --bs-btn-active-bg: var(--btn-primary-fill-hover);
+    --bs-btn-active-border-color: var(--btn-primary-fill-hover);
+    --bs-btn-disabled-bg: var(--btn-primary-fill);
+    --bs-btn-disabled-border-color: var(--btn-primary-fill);
     --bs-btn-color: #fff;
     --bs-btn-hover-color: #fff;
     --bs-btn-active-color: #fff;
@@ -132,38 +134,38 @@ export const GlobalStyles = createGlobalStyle`
   }
 
   .btn-outline-primary {
-    --bs-btn-color: var(--btn-primary);
+    --bs-btn-color: var(--btn-primary-strong);
     --bs-btn-border-color: var(--btn-primary);
-    --bs-btn-hover-bg: var(--btn-primary);
-    --bs-btn-hover-border-color: var(--btn-primary);
-    --bs-btn-active-bg: var(--btn-primary);
-    --bs-btn-active-border-color: var(--btn-primary);
-    --bs-btn-disabled-color: var(--btn-primary);
+    --bs-btn-hover-bg: var(--btn-primary-fill);
+    --bs-btn-hover-border-color: var(--btn-primary-fill);
+    --bs-btn-active-bg: var(--btn-primary-fill);
+    --bs-btn-active-border-color: var(--btn-primary-fill);
+    --bs-btn-disabled-color: var(--btn-primary-strong);
     --bs-btn-disabled-border-color: var(--btn-primary);
   }
 
   .btn-danger {
-    --bs-btn-bg: var(--btn-primary);
-    --bs-btn-border-color: var(--btn-primary);
-    --bs-btn-hover-bg: var(--btn-primary-hover);
-    --bs-btn-hover-border-color: var(--btn-primary-hover);
-    --bs-btn-active-bg: var(--btn-primary-hover);
-    --bs-btn-active-border-color: var(--btn-primary-hover);
-    --bs-btn-disabled-bg: var(--btn-primary);
-    --bs-btn-disabled-border-color: var(--btn-primary);
+    --bs-btn-bg: var(--btn-primary-fill);
+    --bs-btn-border-color: var(--btn-primary-fill);
+    --bs-btn-hover-bg: var(--btn-primary-fill-hover);
+    --bs-btn-hover-border-color: var(--btn-primary-fill-hover);
+    --bs-btn-active-bg: var(--btn-primary-fill-hover);
+    --bs-btn-active-border-color: var(--btn-primary-fill-hover);
+    --bs-btn-disabled-bg: var(--btn-primary-fill);
+    --bs-btn-disabled-border-color: var(--btn-primary-fill);
   }
 
   .btn-outline-danger {
-    --bs-btn-color: var(--btn-primary);
+    --bs-btn-color: var(--btn-primary-strong);
     --bs-btn-border-color: var(--btn-primary);
-    --bs-btn-hover-bg: var(--btn-primary);
-    --bs-btn-hover-border-color: var(--btn-primary);
-    --bs-btn-active-bg: var(--btn-primary);
-    --bs-btn-active-border-color: var(--btn-primary);
+    --bs-btn-hover-bg: var(--btn-primary-fill);
+    --bs-btn-hover-border-color: var(--btn-primary-fill);
+    --bs-btn-active-bg: var(--btn-primary-fill);
+    --bs-btn-active-border-color: var(--btn-primary-fill);
   }
 
   .btn-link {
-    --bs-btn-color: var(--btn-primary);
+    --bs-btn-color: var(--btn-primary-strong);
     --bs-btn-hover-color: var(--btn-primary-hover);
   }
 
@@ -223,6 +225,7 @@ export const GlobalStyles = createGlobalStyle`
     background-color: var(--card-bg);
     color: var(--text-color);
     border-color: var(--border-color);
+    border-radius: 14px;
   }
 
   .modal-header,

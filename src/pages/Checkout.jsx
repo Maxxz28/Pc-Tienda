@@ -277,7 +277,7 @@ const Checkout = () => {
       </CheckoutPanel>
 
       {/* Lado Derecho: Resumen */}
-      <CheckoutPanel>
+      <CheckoutPanel $sticky>
         <h3>Resumen de tu pedido</h3>
         <SummaryList>
           {cart.map((item) => (
