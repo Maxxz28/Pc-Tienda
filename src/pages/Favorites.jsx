@@ -7,7 +7,8 @@ import Seo from '../components/Seo/Seo';
 import Spinner from '../components/Spinner/Spinner';
 import { FavoritesContext } from '../context/favorites';
 import { getProducts } from '../services/products';
-import { buildRatingMap, getAllReviews } from '../services/reviews';
+import { getAllReviews } from '../services/reviews';
+import { buildRatingMap } from '../utils/ratings';
 import { formatFirebaseError } from '../utils/firebaseErrors';
 import {
   EmptyFavorites,

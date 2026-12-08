@@ -6,7 +6,8 @@ import Item from '../Item/Item';
 import Spinner from '../Spinner/Spinner';
 import Seo from '../Seo/Seo';
 import { getProducts } from '../../services/products';
-import { buildRatingMap, getAllReviews } from '../../services/reviews';
+import { getAllReviews } from '../../services/reviews';
+import { buildRatingMap } from '../../utils/ratings';
 import { formatFirebaseError } from '../../utils/firebaseErrors';
 import {
   CatalogLayout,

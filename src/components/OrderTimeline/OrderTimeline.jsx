@@ -1,4 +1,5 @@
-import { ORDER_STATUSES, getOrderHistory } from '../../services/orders';
+import { ORDER_STATUSES } from '../../services/orders';
+import { getOrderHistory } from '../../utils/orderHistory';
 import { formatDateTime } from '../../utils/dates';
 import {
   Timeline,

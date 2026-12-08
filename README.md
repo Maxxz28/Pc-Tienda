@@ -85,6 +85,7 @@ Para cargar los productos de ejemplo, entrá a `/admin` y usá el botón de impo
 | `npm run build` | Build de producción |
 | `npm run preview` | Previsualizar el build |
 | `npm run lint` | Revisar el código con ESLint |
+| `npm test` | Ejecutar los tests con Vitest |
 
 ## Estructura
 

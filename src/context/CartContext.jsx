@@ -1,6 +1,12 @@
 import { useState, useEffect } from 'react';
 import { toast } from 'react-toastify';
 import { CartContext } from './cart';
+import {
+  addItemToCart,
+  cartQuantity,
+  cartTotal,
+  removeItemFromCart,
+} from '../utils/cart';
 
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState(() => {
@@ -13,28 +19,20 @@ export const CartProvider = ({ children }) => {
   }, [cart]);
 
   const addToCart = (product, quantity) => {
-    const itemInCart = cart.find(item => item.id === product.id);
-    const currentQuantity = itemInCart ? itemInCart.quantity : 0;
+    const result = addItemToCart(cart, product, quantity);
 
-    if (currentQuantity + quantity > product.stock) {
-      toast.error(`Solo quedan ${product.stock} unidades de ${product.title}`);
+    if (result.error) {
+      toast.error(result.error);
       return false;
     }
 
-    if (itemInCart) {
-      setCart(cart.map(item => 
-        item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item
-      ));
-    } else {
-      setCart([...cart, { ...product, quantity }]);
-    }
-    
+    setCart(result.cart);
     toast.success(`Agregaste ${product.title} al carrito`);
     return true;
   };
 
   const removeFromCart = (id) => {
-    setCart(cart.filter(item => item.id !== id));
+    setCart(removeItemFromCart(cart, id));
   };
 
   const clearCart = () => setCart([]);
@@ -43,13 +41,8 @@ export const CartProvider = ({ children }) => {
     return cart.some(item => item.id === id);
   };
 
-  const totalQuantity = () => {
-    return cart.reduce((acc, item) => acc + item.quantity, 0);
-  };
-
-  const totalPrice = () => {
-    return cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  };
+  const totalQuantity = () => cartQuantity(cart);
+  const totalPrice = () => cartTotal(cart);
 
   return (
     <CartContext.Provider value={{

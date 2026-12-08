@@ -3,14 +3,14 @@ const escapeValue = (value) => {
   return `"${text.replace(/"/g, '""')}"`;
 };
 
-export const downloadCsv = (filename, headers, rows) => {
-  const lines = [
-    headers.map(escapeValue).join(';'),
-    ...rows.map((row) => row.map(escapeValue).join(';')),
-  ];
+export const buildCsv = (headers, rows) => [
+  headers.map(escapeValue).join(';'),
+  ...rows.map((row) => row.map(escapeValue).join(';')),
+].join('\r\n');
 
+export const downloadCsv = (filename, headers, rows) => {
   // El BOM hace que Excel reconozca los acentos correctamente.
-  const blob = new Blob([`\uFEFF${lines.join('\r\n')}`], {
+  const blob = new Blob([`\uFEFF${buildCsv(headers, rows)}`], {
     type: 'text/csv;charset=utf-8;',
   });
 
