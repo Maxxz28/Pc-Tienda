@@ -17,7 +17,7 @@ Wikimedia Commons conservan su licencia original y se incluyen con atribución.
 | `10-headset-wireless.jpg` | Auriculares Inalámbricos 2.4 GHz | Solomon203 | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Logitech_G733_and_Twitch_Headphone_Stand_at_K7_Entertainment_live_studio_20251004.jpg) |
 | `11-earbuds.jpg` | Auriculares In-Ear Gaming | Pittigrilli | CC BY 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:In-ear_headphones_from_Teufel.png) |
 | `12-microphone.jpg` | Micrófono USB para Streaming | Guillaume Pasquier | CC0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Blue_Yeti_Blackout_USB_microphone_(51844234538).jpg) |
-| `13-monitor-24.jpg` | Monitor Gaming 24" 180Hz | Imagen original del catálogo | Uso en el proyecto | — |
+| `13-monitor-24.jpg` | Monitor Gaming 24" 180Hz | Imagen original del catálogo | Uso en el proyecto | - |
 | `14-monitor-27-curved.jpg` | Monitor Curvo 27" QHD 165Hz | Evan0512 | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ASUS_ROG_Strix_XG32VQR_monitor.jpg) |
 | `15-monitor-34-ultrawide.jpg` | Monitor UltraWide 34" 100Hz | Devan Hsu | CC BY-SA 2.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ASUS_curved_monitor_20170603.jpg) |
 | `16-ram-ddr4.jpg` | Memoria RAM DDR4 16GB (2x8) 3200MHz | Bretwa | CC BY-SA 4.0 | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:2*8Go_DDR4_Corsair_-_2018-05-08.jpg) |

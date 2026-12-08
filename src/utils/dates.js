@@ -7,7 +7,7 @@ export const toDate = (value) => {
 
 export const formatDate = (value) => {
   const date = toDate(value);
-  if (!date || Number.isNaN(date.getTime())) return '—';
+  if (!date || Number.isNaN(date.getTime())) return '-';
   return date.toLocaleDateString('es-AR', {
     day: '2-digit',
     month: '2-digit',
@@ -17,7 +17,7 @@ export const formatDate = (value) => {
 
 export const formatDateTime = (value) => {
   const date = toDate(value);
-  if (!date || Number.isNaN(date.getTime())) return '—';
+  if (!date || Number.isNaN(date.getTime())) return '-';
   return date.toLocaleString('es-AR', {
     day: '2-digit',
     month: '2-digit',

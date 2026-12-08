@@ -1,4 +1,4 @@
-# PC-Tienda — E-commerce de hardware
+# PC-Tienda - E-commerce de hardware
 
 Aplicación de comercio electrónico desarrollada con **React + Vite** para la venta de componentes de PC, periféricos y monitores. Incluye catálogo con búsqueda y paginación, carrito de compras, autenticación de usuarios, pedidos, favoritos, reseñas, cupones de descuento y un panel de administración con métricas, gráficos y exportación a CSV.
 

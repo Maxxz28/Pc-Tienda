@@ -1,7 +1,6 @@
-# PC-Tienda — Documento para retomar el proyecto
+# PC-Tienda - Documento para retomar el proyecto
 
 > **Última actualización:** 7 de diciembre de 2026
-> **Último commit:** `a5b7605` — *Agrega cupones, cancelación de pedidos, stock, gráficos, clientes y moderación de reseñas*
 >
 > Este archivo está pensado para que puedas continuar desde **cualquier PC**. Si no tenés el proyecto clonado, podés leerlo directo en GitHub:
 > https://github.com/Maxxz28/Pc-Tienda/blob/main/CONTINUAR.md
@@ -21,7 +20,7 @@
 | Rol del admin | `admin` en la colección `usuarios` |
 | Deploy | Automático: cada push a `main` despliega en Vercel |
 
-> ⚠️ Las contraseñas y claves **no** se guardan en el repositorio. Ver la sección 3 para configurar la PC nueva.
+> **Importante:** las contraseñas y claves **no** se guardan en el repositorio. Ver la sección 3 para configurar la PC nueva.
 
 ---
 
@@ -73,7 +72,7 @@ VITE_FIREBASE_APP_ID=
 **¿De dónde sacarlos?**
 
 - **Opción A (más fácil):** Vercel → proyecto `pc-tienda` → **Settings → Environment Variables**. Ahí están las seis `VITE_FIREBASE_*`.
-- **Opción B:** Firebase Console → ⚙️ **Configuración del proyecto → General → Tus apps → SDK setup and configuration**.
+- **Opción B:** Firebase Console → **Configuración del proyecto → General → Tus apps → SDK setup and configuration**.
 
 > La configuración web de Firebase no es secreta, pero igual conviene no subirla al repo.
 
@@ -195,19 +194,19 @@ Todas estas pruebas se hicieron en producción con la cuenta admin y **se borrar
 
 | Prueba | Resultado |
 |---|---|
-| Panel de Pedidos abre sin error de permisos | ✅ |
-| Agregar y quitar favoritos | ✅ |
-| Publicar reseña y ver el promedio | ✅ |
-| Crear pedido desde el checkout | ✅ |
-| Pedido pasa a “enviado” y descuenta stock (8 → 7) | ✅ |
-| Pedido cancelado repone stock (7 → 8) | ✅ |
-| Cliente cancela su pedido pendiente | ✅ |
-| Cupón `BIENVENIDO10` aplicado ($80.000 → $72.000) | ✅ |
-| Moderar (borrar) una reseña desde el admin | ✅ |
-| Pestaña Clientes lista usuarios | ✅ |
-| Pestaña Resumen con gráficos y KPIs | ✅ |
-| Función de email responde (`not-configured` sin clave) | ✅ |
-| Exportación CSV de catálogo y pedidos | ✅ |
+| Panel de Pedidos abre sin error de permisos | Correcto |
+| Agregar y quitar favoritos | Correcto |
+| Publicar reseña y ver el promedio | Correcto |
+| Crear pedido desde el checkout | Correcto |
+| Pedido pasa a “enviado” y descuenta stock (8 a 7) | Correcto |
+| Pedido cancelado repone stock (7 a 8) | Correcto |
+| Cliente cancela su pedido pendiente | Correcto |
+| Cupón `BIENVENIDO10` aplicado ($80.000 a $72.000) | Correcto |
+| Moderar (borrar) una reseña desde el admin | Correcto |
+| Pestaña Clientes lista usuarios | Correcto |
+| Pestaña Resumen con gráficos y KPIs | Correcto |
+| Función de email responde (`not-configured` sin clave) | Correcto |
+| Exportación CSV de catálogo y pedidos | Correcto |
 
 ### Estado final de la base
 - 40 productos

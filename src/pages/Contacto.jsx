@@ -25,7 +25,7 @@ const Contacto = () => {
     setIsSubmitting(true);
 
     try {
-      // Acá tengo que poner el link de contacto
+      // Endpoint de Formspree para recibir las consultas del formulario.
       const formspreeUrl = 'https://formspree.io/f/xppqdlgg';
 
       if (formspreeUrl) {

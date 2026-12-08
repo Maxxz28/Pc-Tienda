@@ -110,7 +110,7 @@ const AdminDashboard = ({ products = [], orders = [], customers = [], reviews = 
         </Kpi>
         <Kpi>
           <KpiIcon><FaStar /></KpiIcon>
-          <KpiValue>{averageRating ? averageRating.toFixed(1) : '—'}</KpiValue>
+          <KpiValue>{averageRating ? averageRating.toFixed(1) : '-'}</KpiValue>
           <KpiLabel>{reviews.length} reseñas · {unitsSold} u. vendidas</KpiLabel>
         </Kpi>
       </KpiGrid>

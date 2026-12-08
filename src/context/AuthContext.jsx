@@ -85,8 +85,7 @@ export const AuthProvider = ({ children }) => {
     try {
       const credential = await signInWithEmailAndPassword(auth, email.trim(), password);
 
-      // Cargamos el perfil antes de responder para que las rutas protegidas
-      // vean la sesión activa de inmediato, sin redirecciones intermedias.
+      // Dejamos la sesión lista antes de responder para evitar redirecciones.
       let profile = null;
       try {
         profile = await getUserProfile(credential.user.uid);

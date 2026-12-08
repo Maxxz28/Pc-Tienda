@@ -124,7 +124,7 @@ const AdminCustomers = ({ customers = [], orders = [], loading, error, onRefresh
                     <td>
                       <CustomerName>{customer.nombre || 'Sin nombre'}</CustomerName>
                       <br />
-                      <TableMeta>{customer.email || '—'}</TableMeta>
+                      <TableMeta>{customer.email || '-'}</TableMeta>
                     </td>
                     <td>
                       <RoleBadge $admin={customer.rol === 'admin'}>

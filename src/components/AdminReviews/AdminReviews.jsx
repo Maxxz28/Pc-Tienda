@@ -116,7 +116,7 @@ const AdminReviews = ({ reviews = [], products = [], loading, error, onRefresh, 
                       />
                     </td>
                     <td>
-                      <ReviewComment>{review.comment || '—'}</ReviewComment>
+                      <ReviewComment>{review.comment || '-'}</ReviewComment>
                     </td>
                     <td>
                       <TableMeta>{formatDateTime(review.creadoEn)}</TableMeta>

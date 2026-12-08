@@ -269,7 +269,7 @@ const AdminOrders = ({ orders, loading, error, savingId, onStatusChange, onRefre
                 <span><strong>Email:</strong> {modalOrder.userEmail}</span>
                 <span><strong>Fecha:</strong> {formatDateTime(modalOrder.creadoEn)}</span>
                 <span><strong>Envío:</strong> {modalOrder.datos?.nombre} {modalOrder.datos?.apellido}</span>
-                <span><strong>Teléfono:</strong> {modalOrder.datos?.telefono || '—'}</span>
+                <span><strong>Teléfono:</strong> {modalOrder.datos?.telefono || '-'}</span>
                 <span>
                   <strong>Estado:</strong>{' '}
                   <StatusBadge $status={modalOrder.estado}>
