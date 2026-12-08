@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { FaChartLine, FaShoppingBag, FaStar, FaUsers } from 'react-icons/fa';
+import { FaChartLine, FaExclamationTriangle, FaShoppingBag, FaStar, FaUsers } from 'react-icons/fa';
 import {
   DashboardGrid,
   Panel,
@@ -23,11 +23,28 @@ import {
   RankTrack,
   RankBar,
   EmptyNote,
+  PanelAction,
+  LowStockPanel,
+  LowStockList,
+  LowStockRow,
+  LowStockInfo,
+  LowStockName,
+  LowStockMeta,
+  StockPill,
 } from './AdminDashboard.styles';
+
+const LOW_STOCK_LIMIT = 5;
+const LOW_STOCK_VISIBLE = 8;
 
 const formatCurrency = (value) => `$${Math.round(value).toLocaleString('es-AR')}`;
 
-const AdminDashboard = ({ products = [], orders = [], customers = [], reviews = [] }) => {
+const AdminDashboard = ({
+  products = [],
+  orders = [],
+  customers = [],
+  reviews = [],
+  onOpenProducts,
+}) => {
   const validOrders = useMemo(
     () => orders.filter((order) => order.estado !== 'cancelado'),
     [orders]
@@ -89,6 +106,15 @@ const AdminDashboard = ({ products = [], orders = [], customers = [], reviews = 
   }, [validOrders]);
 
   const maxUnits = Math.max(...topProducts.map((product) => product.quantity), 1);
+
+  const lowStockProducts = useMemo(
+    () => products
+      .filter((product) => Number(product.stock) <= LOW_STOCK_LIMIT)
+      .sort((a, b) => (
+        Number(a.stock) - Number(b.stock) || a.title.localeCompare(b.title, 'es')
+      )),
+    [products]
+  );
 
   return (
     <>
@@ -164,6 +190,42 @@ const AdminDashboard = ({ products = [], orders = [], customers = [], reviews = 
           )}
         </Panel>
       </DashboardGrid>
+
+      <LowStockPanel>
+        <PanelHeader>
+          <h3>
+            <FaExclamationTriangle size={14} className="me-2" style={{ color: '#b45309' }} />
+            Reposición sugerida
+          </h3>
+          {lowStockProducts.length > 0 ? (
+            <PanelAction type="button" onClick={onOpenProducts}>
+              Ver catálogo ({lowStockProducts.length})
+            </PanelAction>
+          ) : (
+            <span>Stock en orden</span>
+          )}
+        </PanelHeader>
+
+        {lowStockProducts.length === 0 ? (
+          <EmptyNote>Todos los productos tienen stock suficiente.</EmptyNote>
+        ) : (
+          <LowStockList>
+            {lowStockProducts.slice(0, LOW_STOCK_VISIBLE).map((product) => (
+              <LowStockRow key={product.id}>
+                <LowStockInfo>
+                  <LowStockName>{product.title}</LowStockName>
+                  <LowStockMeta>
+                    {product.category}{product.subcategory ? ` / ${product.subcategory}` : ''}
+                  </LowStockMeta>
+                </LowStockInfo>
+                <StockPill $out={Number(product.stock) === 0}>
+                  {Number(product.stock) === 0 ? 'Sin stock' : `Quedan ${product.stock}`}
+                </StockPill>
+              </LowStockRow>
+            ))}
+          </LowStockList>
+        )}
+      </LowStockPanel>
     </>
   );
 };

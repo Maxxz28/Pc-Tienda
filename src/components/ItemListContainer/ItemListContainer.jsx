@@ -122,12 +122,24 @@ const ItemListContainer = () => {
       filtered.sort((a, b) => a.price - b.price);
     } else if (sortOrder === 'mayor-precio') {
       filtered.sort((a, b) => b.price - a.price);
+    } else if (sortOrder === 'mejor-puntuados') {
+      filtered.sort((a, b) => {
+        const ratingA = ratings[a.id]?.value || 0;
+        const ratingB = ratings[b.id]?.value || 0;
+        if (ratingB !== ratingA) return ratingB - ratingA;
+
+        const countA = ratings[a.id]?.count || 0;
+        const countB = ratings[b.id]?.count || 0;
+        if (countB !== countA) return countB - countA;
+
+        return a.title.localeCompare(b.title, 'es');
+      });
     } else {
       filtered.sort((a, b) => a.title.localeCompare(b.title, 'es'));
     }
 
     return filtered;
-  }, [products, categoryId, subCategory, searchTerm, sortOrder]);
+  }, [products, categoryId, subCategory, searchTerm, sortOrder, ratings]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / PRODUCTS_PER_PAGE));
   const safePage = Math.min(currentPage, totalPages);
@@ -241,6 +253,7 @@ const ItemListContainer = () => {
                 style={{ width: 'auto' }}
               >
                 <option value="relevantes">Más relevantes</option>
+                <option value="mejor-puntuados">Mejor puntuados</option>
                 <option value="menor-precio">Menor precio</option>
                 <option value="mayor-precio">Mayor precio</option>
               </Form.Select>

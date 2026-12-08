@@ -10,7 +10,7 @@ import FavoriteButton from '../FavoriteButton/FavoriteButton';
 import ItemCount from '../ItemCount/ItemCount';
 import RatingStars from '../RatingStars/RatingStars';
 import Spinner from '../Spinner/Spinner';
-import Seo from '../Seo/Seo';
+import Seo, { SITE_URL } from '../Seo/Seo';
 import { getProductById } from '../../services/products';
 import {
   deleteReview,
@@ -255,9 +255,47 @@ const ItemDetailContainer = () => {
     ? reviews.reduce((acc, review) => acc + review.rating, 0) / reviews.length
     : 0;
 
+  const productUrl = `${SITE_URL}/producto/${product.id}`;
+  const productImage = product.image?.startsWith('http')
+    ? product.image
+    : `${SITE_URL}${product.image}`;
+
+  const productJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.title,
+    description: product.description,
+    sku: product.id,
+    category: product.category,
+    ...(product.image && { image: productImage }),
+    offers: {
+      '@type': 'Offer',
+      url: productUrl,
+      price: product.price,
+      priceCurrency: 'ARS',
+      availability: product.stock > 0
+        ? 'https://schema.org/InStock'
+        : 'https://schema.org/OutOfStock',
+    },
+    ...(reviews.length > 0 && {
+      aggregateRating: {
+        '@type': 'AggregateRating',
+        ratingValue: Number(averageRating.toFixed(1)),
+        reviewCount: reviews.length,
+      },
+    }),
+  };
+
   return (
     <DetailWrapper>
-      <Seo title={product.title} description={product.description?.slice(0, 155)} />
+      <Seo
+        title={product.title}
+        description={product.description?.slice(0, 155)}
+        path={`/producto/${product.id}`}
+        type="product"
+        image={product.image}
+        jsonLd={productJsonLd}
+      />
       <Row className="g-4 align-items-center">
         <Col md={6}>
           <DetailImage>

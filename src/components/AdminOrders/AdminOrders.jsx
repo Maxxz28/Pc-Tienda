@@ -9,6 +9,7 @@ import {
   FaSyncAlt,
 } from 'react-icons/fa';
 import Spinner from '../Spinner/Spinner';
+import OrderTimeline from '../OrderTimeline/OrderTimeline';
 import { ORDER_STATUSES } from '../../services/orders';
 import { formatDateTime } from '../../utils/dates';
 import { downloadCsv } from '../../utils/csv';
@@ -291,6 +292,8 @@ const AdminOrders = ({ orders, loading, error, savingId, onStatusChange, onRefre
                 <span>Total</span>
                 <span>${modalOrder.total.toLocaleString('es-AR')}</span>
               </OrderSummary>
+
+              <OrderTimeline order={modalOrder} title="Historial del pedido" />
             </>
           )}
         </Modal.Body>

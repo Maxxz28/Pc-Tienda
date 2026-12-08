@@ -376,9 +376,15 @@ const Admin = () => {
       const label = ORDER_STATUSES.find((status) => status.id === nextStatus)?.label || nextStatus;
       toast.success(`Pedido #${order.id.slice(0, 8).toUpperCase()} actualizado a "${label}".`);
 
+      const changedAt = new Date();
       setOrders((prev) => prev.map((item) => (
         item.id === order.id
-          ? { ...item, ...updates, actualizadoEn: new Date() }
+          ? {
+            ...item,
+            ...updates,
+            actualizadoEn: changedAt,
+            historial: [...(item.historial || []), { estado: nextStatus, fecha: changedAt }],
+          }
           : item
       )));
 
@@ -516,6 +522,7 @@ const Admin = () => {
           orders={orders}
           customers={customers}
           reviews={reviews}
+          onOpenProducts={() => setActiveTab('productos')}
         />
       )}
 
@@ -585,7 +592,12 @@ const Admin = () => {
                     </td>
                     <td><strong style={{ color: 'var(--btn-primary)' }}>${product.price.toLocaleString('es-AR')}</strong></td>
                     <td>
-                      <StockBadge $out={product.stock === 0}>{product.stock}</StockBadge>
+                      <StockBadge
+                        $out={product.stock === 0}
+                        $low={product.stock > 0 && product.stock <= 5}
+                      >
+                        {product.stock}
+                      </StockBadge>
                     </td>
                     <td>
                       <Actions>

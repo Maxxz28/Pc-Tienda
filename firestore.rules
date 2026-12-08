@@ -51,7 +51,8 @@ service cloud.firestore {
             && resource.data.userId == request.auth.uid
             && resource.data.estado == 'pendiente'
             && request.resource.data.estado == 'cancelado'
-            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'actualizadoEn']));
+            && request.resource.data.historial is list
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado', 'actualizadoEn', 'historial']));
       allow delete: if isAdmin();
     }
 

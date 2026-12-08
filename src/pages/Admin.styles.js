@@ -197,6 +197,7 @@ export const StockBadge = styled.span`
   font-weight: bold;
   font-size: 0.9rem;
   ${({ $out }) => $out && 'background-color: rgba(239, 68, 68, 0.15); color: var(--btn-primary);'}
+  ${({ $low }) => $low && 'background-color: rgba(245, 158, 11, 0.18); color: #b45309;'}
 `;
 
 export const Actions = styled.div`

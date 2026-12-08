@@ -6,6 +6,7 @@ import { toast } from 'react-toastify';
 import { FaBoxOpen, FaHeart, FaSignOutAlt } from 'react-icons/fa';
 import Spinner from '../components/Spinner/Spinner';
 import Seo from '../components/Seo/Seo';
+import OrderTimeline from '../components/OrderTimeline/OrderTimeline';
 import { AuthContext } from '../context/auth';
 import { cancelOrderByUser, getOrdersByUser, ORDER_STATUSES } from '../services/orders';
 import { formatDateTime } from '../utils/dates';
@@ -86,7 +87,9 @@ const Profile = () => {
     try {
       await cancelOrderByUser(order.id, user.uid);
       setOrders((prev) => prev.map((item) => (
-        item.id === order.id ? { ...item, estado: 'cancelado' } : item
+        item.id === order.id
+          ? { ...item, estado: 'cancelado', actualizadoEn: new Date() }
+          : item
       )));
       toast.success('Pedido cancelado.');
     } catch (err) {
@@ -178,6 +181,8 @@ const Profile = () => {
                     <span>Total:</span>
                     <span>${order.total.toLocaleString('es-AR')}</span>
                   </OrderTotal>
+
+                  <OrderTimeline order={order} title="Estado del pedido" />
 
                   {order.estado === 'pendiente' && (
                     <OrderFooter>

@@ -185,3 +185,75 @@ export const EmptyNote = styled.p`
   padding: 2rem 0;
   margin: 0;
 `;
+
+export const PanelAction = styled.button`
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--btn-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+  }
+`;
+
+export const LowStockPanel = styled(Panel)`
+  margin-top: 1.25rem;
+`;
+
+export const LowStockList = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+
+  @media (max-width: 700px) {
+    grid-template-columns: 1fr;
+  }
+`;
+
+export const LowStockRow = styled.div`
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--card-bg);
+  min-width: 0;
+`;
+
+export const LowStockInfo = styled.div`
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+`;
+
+export const LowStockName = styled.span`
+  color: var(--text-color);
+  font-size: 0.88rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+`;
+
+export const LowStockMeta = styled.span`
+  color: var(--text-muted);
+  font-size: 0.74rem;
+`;
+
+export const StockPill = styled.span`
+  flex-shrink: 0;
+  padding: 0.15rem 0.55rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: ${({ $out }) => (
+    $out ? 'rgba(239, 68, 68, 0.15)' : 'rgba(245, 158, 11, 0.18)'
+  )};
+  color: ${({ $out }) => ($out ? 'var(--btn-danger)' : '#b45309')};
+`;
